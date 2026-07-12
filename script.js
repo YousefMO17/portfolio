@@ -168,12 +168,20 @@ function initScrollAnimations() {
 }
 
 /* ══════════════════════════════
-   6. CONTACT FORM
+   6. CONTACT FORM (EmailJS)
 ══════════════════════════════ */
+const EMAILJS_PUBLIC_KEY = 'LsvBy0n0DqhpYHLOl';
+const EMAILJS_SERVICE_ID = 'service_f6yq9zj';
+const EMAILJS_TEMPLATE_ID = 'template_gfs8ehd';
+
 function initContactForm() {
   const btn = document.getElementById('submit-btn');
   if (!btn) return;
   const originalLabel = btn.textContent;
+
+  if (window.emailjs) {
+    window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+  }
 
   btn.addEventListener('click', (e) => {
     e.preventDefault();
@@ -181,6 +189,7 @@ function initContactForm() {
     const name = document.getElementById('name')?.value.trim();
     const email = document.getElementById('email')?.value.trim();
     const message = document.getElementById('message')?.value.trim();
+    const subject = document.getElementById('subject')?.value || 'Portfolio inquiry';
 
     if (!name || !email || !message) {
       showToast('Please fill in all required fields.', 'error');
@@ -195,18 +204,14 @@ function initContactForm() {
     btn.textContent = 'Sending...';
     btn.disabled = true;
 
-    const subject = document.getElementById('subject')?.value || '';
-    const formData = new URLSearchParams();
-    formData.append('form-name', 'contact');
-    formData.append('name', name);
-    formData.append('email', email);
-    formData.append('subject', subject);
-    formData.append('message', message);
-
-    fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: formData.toString()
+    window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      name,
+      email,
+      subject,
+      message,
+      from_name: name,
+      from_email: email,
+      reply_to: email,
     })
       .then(() => {
         btn.textContent = 'Message Sent!';
@@ -221,7 +226,8 @@ function initContactForm() {
           if (document.getElementById('subject')) document.getElementById('subject').selectedIndex = 0;
         }, 2500);
       })
-      .catch(() => {
+      .catch((err) => {
+        console.error('EmailJS error:', err);
         btn.textContent = originalLabel;
         btn.disabled = false;
         showToast('Something went wrong. Please try again.', 'error');
