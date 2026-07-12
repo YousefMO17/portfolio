@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Youssef Mustafa — Cloud & DevOps Engineer | Telecom Background. Building cloud-native infrastructure that bridges telecommunications and modern DevOps." />
+  <title>Youssef Mustafa — Cloud & DevOps Engineer</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Favicons (emoji fallback) -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚙️</text></svg>" />
+</head>
+
+<body>
+  <div id="mouse-aura"></div>
+
+  <!-- ═══════════ NAVBAR ═══════════ -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">youssef<span>@cloud</span>:~$</a>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button id="theme-toggle" aria-label="Toggle theme">☀️</button>
+          <button id="menu-btn" aria-label="Open menu">☰</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <nav id="mobile-nav">
+    <button id="mobile-close" aria-label="Close menu">✕</button>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#services">Services</a>
+    <a href="#objective">Objective</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-inner">
+
+        <!-- Left: Text Content -->
+        <div class="hero-content">
+          <div class="hero-eyebrow fade-up">
+            <span class="hero-badge">Available for Opportunities</span>
+            <span class="hero-status">
+              <span class="dot"></span>
+              Open to Work
+            </span>
+          </div>
+
+          <h1 class="hero-name fade-up delay-1">
+            Youssef<br /><span class="accent">Mustafa</span>
+          </h1>
+
+          <p class="hero-title fade-up delay-2">
+            <span id="typed-text"></span><span class="cursor"></span>
+          </p>
+
+          <p class="hero-desc fade-up delay-3">
+            Cloud & DevOps Engineer with a strong foundation in Telecommunications (5G/4G).
+            Passionate about bridging the gap between Telecom infrastructure and
+            Cloud-Native technologies — building systems that are automated,
+            observable, and built to scale.
+          </p>
+
+          <div class="hero-ctas fade-up delay-4">
+            <a href="#projects" class="btn-primary">
+              🚀 View Projects
+            </a>
+            <a href="#contact" class="btn-secondary">
+              ✉️ Contact Me
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Terminal Visual -->
+        <div class="hero-visual fade-up delay-3">
+          <div class="terminal-card">
+            <div class="terminal-header">
+              <span class="t-dot red"></span>
+              <span class="t-dot yellow"></span>
+              <span class="t-dot green"></span>
+              <span class="terminal-title">youssef@devops ~ bash</span>
+            </div>
+            <div class="terminal-body">
+              <div class="t-line"><span class="t-prompt">$</span><span class="t-cmd"> cat profile.json</span></div>
+              <div class="t-line"><span class="t-output">{</span></div>
+              <div class="t-line"><span class="t-output">&nbsp;&nbsp;<span class="t-key">"name"</span>: <span
+                    class="t-string">"Youssef Mustafa "</span>,</span></div>
+              <div class="t-line"><span class="t-output">&nbsp;&nbsp;<span class="t-key">"role"</span>: <span
+                    class="t-string">"Cloud & DevOps Engineer"</span>,</span></div>
+              <div class="t-line"><span class="t-output">&nbsp;&nbsp;<span class="t-key">"focus"</span>: <span
+                    class="t-string">"Telecom + Cloud-Native"</span>,</span></div>
+              <div class="t-line"><span class="t-output">&nbsp;&nbsp;<span class="t-key">"stack"</span>: [</span></div>
+              <div class="t-line"><span class="t-output">&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-string">"AWS"</span>,
+                  <span class="t-string">"Docker"</span>, <span class="t-string">"K8s"</span>,</span></div>
+              <div class="t-line"><span class="t-output">&nbsp;&nbsp;&nbsp;&nbsp;<span
+                    class="t-string">"Terraform"</span>, <span class="t-string">"Python"</span></span></div>
+              <div class="t-line"><span class="t-output">&nbsp;&nbsp;],</span></div>
+              <div class="t-line"><span class="t-output">&nbsp;&nbsp;<span class="t-key">"status"</span>: <span
+                    class="t-string">"building"</span> 🚀</span></div>
+              <div class="t-line"><span class="t-output">}</span></div>
+              <br />
+              <div class="t-line"><span class="t-prompt">$</span><span class="t-cmd"> uptime --engineer</span></div>
+              <div class="t-line"><span class="t-comment"># 3+ years studying, building, shipping</span></div>
+              <div class="t-line" id="term-input-line"><span class="t-prompt">$</span><input type="text" id="term-input"
+                  class="t-input" autocomplete="off" spellcheck="false" autofocus /></div>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-num">6+</div>
+              <div class="stat-lbl">Traineeships</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">5+</div>
+              <div class="stat-lbl">Projects</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">3.57</div>
+              <div class="stat-lbl">GPA</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <div class="scroll-mouse"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ═══════════ ABOUT ═══════════ -->
+  <section id="about">
+    <div class="container">
+
+      <div class="about-grid">
+        <div class="about-photo-wrap fade-up">
+          <div class="about-photo">
+            <img src="profile.jpg" alt="Youssef Mustafa" style="width: 100%; height: 100%; object-fit: cover;" />
+            <span class="photo-corner-br"></span>
+            <div class="about-photo-label">Youssef Mustafa · Cairo, Egypt</div>
+          </div>
+        </div>
+
+        <div class="about-content fade-up delay-2">
+          <span class="section-label">About Me</span>
+          <h2 class="section-title">Engineer by degree,<br />Builder by passion.</h2>
+
+          <p>
+            I'm a 3rd-year Communications Engineering student at MTI University (GPA 3.57 / A-),
+            specializing in Cloud & DevOps Engineering with a strong foundation in
+            Telecommunications and Networking. Currently selected for the prestigious
+            <strong>Digital Egypt Pioneers Initiative (DEPI)</strong> — a highly competitive
+            national scholarship in the DevOps track.
+          </p>
+          <p>
+            My core philosophy is simple: automate what's repetitive, observe what's critical,
+            and deploy what's reliable. I bridge the gap between traditional Telecom infrastructure
+            (5G/4G networks, CCNA-level networking) and modern Cloud-Native technologies —
+            a combination that's increasingly rare and highly valuable.
+          </p>
+          <p>
+            Beyond DevOps, I'm actively expanding into AI/ML for network intelligence,
+            working toward becoming a <strong>Cloud-Native Network & AI Engineer</strong> —
+            applying anomaly detection and machine learning to network operations.
+          </p>
+
+          <div class="about-highlights">
+            <div class="highlight-item">
+              <span class="hi-icon">🎓</span>
+              <div class="hi-text">
+                <strong>MTI University</strong>
+                <span>Communications Eng. · 2022–2027</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <span class="hi-icon">🏆</span>
+              <div class="hi-text">
+                <strong>DEPI Scholar</strong>
+                <span>Ministry of Communications · DevOps Track</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <span class="hi-icon">📍</span>
+              <div class="hi-text">
+                <strong>Cairo, Egypt</strong>
+                <span>15 May City · Open to remote</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <span class="hi-icon">🌐</span>
+              <div class="hi-text">
+                <strong>Languages</strong>
+                <span>Arabic · English · Dutch (basic)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ SKILLS ═══════════ -->
+  <section id="skills">
+    <div class="container">
+      <span class="section-label fade-up">Technical Skills</span>
+      <h2 class="section-title fade-up delay-1">Tools of the Trade</h2>
+      <p class="section-subtitle fade-up delay-2">
+        A full-stack infrastructure toolkit spanning cloud platforms, DevOps pipelines,
+        networking protocols, and automation scripting.
+      </p>
+
+      <div class="skills-grid">
+
+        <div class="skill-category fade-up delay-1">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon">💻</div>
+            <span class="skill-cat-name">Programming Languages</span>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">C/C++</span>
+            <span class="skill-tag">MATLAB</span>
+            <span class="skill-tag">Bash Scripting</span>
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+          </div>
+        </div>
+
+        <div class="skill-category fade-up delay-2">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon">🔌</div>
+            <span class="skill-cat-name">IoT & Embedded Systems</span>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag blue">ESP32</span>
+            <span class="skill-tag blue">Arduino</span>
+            <span class="skill-tag blue">IoT Architecture</span>
+            <span class="skill-tag blue">Sensor Integration</span>
+            <span class="skill-tag blue">ThingSpeak Cloud</span>
+          </div>
+        </div>
+
+        <div class="skill-category fade-up delay-3">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon">🧠</div>
+            <span class="skill-cat-name">Data & Artificial Intelligence</span>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag orange">Machine Learning</span>
+            <span class="skill-tag orange">Random Forest</span>
+            <span class="skill-tag orange">KNN</span>
+            <span class="skill-tag orange">Pandas</span>
+            <span class="skill-tag orange">Scikit-learn</span>
+            <span class="skill-tag orange">Data Preprocessing</span>
+          </div>
+        </div>
+
+        <div class="skill-category fade-up delay-1">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon">⚙️</div>
+            <span class="skill-cat-name">DevSecOps & Infrastructure</span>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Linux</span>
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">Kubernetes (K8s)</span>
+            <span class="skill-tag">DevSecOps</span>
+            <span class="skill-tag">CI/CD Pipelines</span>
+            <span class="skill-tag">AWS</span>
+            <span class="skill-tag">Git / GitHub</span>
+            <span class="skill-tag">Ansible</span>
+            <span class="skill-tag">Terraform</span>
+            <span class="skill-tag">Prometheus</span>
+            <span class="skill-tag">Grafana</span>
+
+          </div>
+        </div>
+
+        <div class="skill-category fade-up delay-2">
+          <div class="skill-cat-header">
+            <div class="skill-cat-icon">📡</div>
+            <span class="skill-cat-name">Telecommunications & Networks</span>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag blue">5G Core Networks</span>
+            <span class="skill-tag blue">5G NSA</span>
+            <span class="skill-tag blue">LTE-A</span>
+            <span class="skill-tag blue">GSM</span>
+            <span class="skill-tag blue">CDMA</span>
+            <span class="skill-tag blue">CCNA</span>
+            <span class="skill-tag blue">Signaling Analysis</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PROJECTS ═══════════ -->
+  <section id="projects">
+    <div class="container">
+      <span class="section-label fade-up">Projects</span>
+      <h2 class="section-title fade-up delay-1">Things I've Built</h2>
+      <p class="section-subtitle fade-up delay-2">
+        Real-world systems spanning 5G security, cloud automation, IoT, and observability —
+        built to solve actual infrastructure challenges.
+      </p>
+
+      <div class="projects-grid">
+
+
+
+        <div class="project-card fade-up delay-3">
+          <div class="project-number">03 — Cloud Automation</div>
+          <h3 class="project-title">AWS Infrastructure Automation</h3>
+          <p class="project-desc">
+            Fully automated AWS cloud provisioning pipeline covering VPC, EC2, and S3 using
+            Terraform & AWS CLI — reducing manual setup time by 35%. Includes Python/Boto3
+            scripts for resource lifecycle management and cost optimization.
+          </p>
+          <div class="project-tech">
+            <span>Terraform</span>
+            <span>AWS CLI</span>
+            <span>Python</span>
+            <span>Boto3</span>
+            <span>IaC</span>
+          </div>
+          <div class="project-footer">
+            <a href="#" class="project-link">View Project →</a>
+            <a href="https://github.com/YousefMO17" target="_blank" class="project-link">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="project-card fade-up delay-1">
+          <div class="project-number">04 — Machine Learning & IoT</div>
+          <h3 class="project-title">AIoT Solar PV Fault Diagnostic System</h3>
+          <p class="project-desc">
+            Built an end-to-end digital twin for solar power plants integrating three core layers:
+            <br>• IoT & Hardware: ESP32 and environmental sensors streaming live metrics (Voltage, Current, Dust) via
+            ThingSpeak cloud APIs.
+            <br>• AI Prediction: Random Forest and KNN models to predict ideal performance and classify faults (Shading,
+            Dust, Short Circuits).
+            <br>• DevSecOps: Python-based CI/CD pipelines for automated data extraction, normalization, and secure model
+            deployment.
+          </p>
+          <div class="project-tech">
+            <span>Python</span>
+            <span>ML (RF/KNN)</span>
+            <span>ESP32</span>
+            <span>DevSecOps</span>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/mustafaemad2065-code/Solar-PV-AI-Diagnostic/blob/main/Training_Models_Pred.py"
+              target="_blank" class="project-link" style="width:100%;">View Model Training Code on GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="project-card fade-up delay-2">
+          <div class="project-number">05 — Embedded & Control</div>
+          <h3 class="project-title">Smart Elevator Control System</h3>
+          <p class="project-desc">
+            Designed and simulated a comprehensive elevator control architecture integrating microcontrollers, motor
+            driver logic, and sensor feedback for safe multi-floor navigation.
+          </p>
+          <div class="project-tech">
+            <span>Microcontrollers</span>
+            <span>Sensor Logic</span>
+            <span>Simulation</span>
+          </div>
+          <div class="project-footer">
+            <a href="#" class="project-link">About project →</a>
+            <a href="https://github.com/YousefMO17/Elevator-Control-System" target="_blank" class="project-link">View on
+              GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="project-card fade-up delay-3">
+          <div class="project-number">06 — Power Systems</div>
+          <h3 class="project-title">Overhead Line Fault Detection</h3>
+          <p class="project-desc">
+            Developed a hardware-based diagnostic system to automatically detect, locate, and classify electrical faults
+            in power transmission lines, enhancing grid reliability.
+          </p>
+          <div class="project-tech">
+            <span>Hardware</span>
+            <span>Diagnostics</span>
+            <span>Power Grid</span>
+          </div>
+          <div class="project-footer">
+            <a href="#" class="project-link">About project →</a>
+            <a href="https://github.com/YousefMO17/Overhead-Line-Fault" target="_blank" class="project-link">View on
+              GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="project-card fade-up delay-1">
+          <div class="project-number">07 — Telecom Diagnostic</div>
+          <h3 class="project-title">5G Signaling Trap</h3>
+          <p class="project-desc">
+            Engineered a network diagnostic tool to capture, analyze, and monitor 5G signaling traffic for advanced
+            troubleshooting and security auditing within telecommunication networks.
+          </p>
+          <div class="project-tech">
+            <span>5G Signaling</span>
+            <span>Network Audit</span>
+            <span>Analysis</span>
+          </div>
+          <div class="project-footer">
+            <a href="#" class="project-link">About project →</a>
+            <a href="https://github.com/YousefMO17/5g-signaling-trap" target="_blank" class="project-link">View on
+              GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="project-card fade-up delay-2">
+          <div class="project-number">08 — Core Metrics</div>
+          <h3 class="project-title">5G Core Health Monitor</h3>
+          <p class="project-desc">
+            Built a cloud-native monitoring solution designed to track the health, metrics, and performance of 5G Core
+            Network functions in real-time.
+          </p>
+          <div class="project-tech">
+            <span>Cloud-Native</span>
+            <span>Monitoring</span>
+            <span>5G Core</span>
+          </div>
+          <div class="project-footer">
+            <a href="#" class="project-link">About project →</a>
+            <a href="https://github.com/YousefMO17/5G-Core-Health-Monitor" target="_blank" class="project-link">View on
+              GitHub ↗</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ EXPERIENCE ═══════════ -->
+  <section id="experience">
+    <div class="container">
+      <span class="section-label fade-up">Experience</span>
+      <h2 class="section-title fade-up delay-1">Professional Journey</h2>
+      <p class="section-subtitle fade-up delay-2">
+        A track record of hands-on training, real-world deployments, and competitive scholarships
+        spanning cloud, DevOps, networking, and embedded systems.
+      </p>
+
+      <div class="timeline">
+
+        <div class="timeline-item fade-up delay-1">
+          <div class="exp-card">
+            <div class="exp-header">
+              <div>
+                <div class="exp-role">DevOps Trainee</div>
+                <div class="exp-company">Digital Egypt Pioneers Initiative (DEPI) · Ministry of Communications</div>
+              </div>
+              <span class="exp-date">Nov 2025 – Present</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Selected through a highly competitive national scholarship for the advanced DevOps track, focusing on
+                real-world automation and cloud-native methodologies.</li>
+              <li>Gaining hands-on depth in Configuration Management (Ansible), Containerization (Docker), and
+                Orchestration (Kubernetes) with production-grade scenarios.</li>
+              <li>Implementing CI/CD pipelines using Jenkins and Git, and preparing for a comprehensive Capstone
+                Project: end-to-end application deployment on the Cloud.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item fade-up delay-2">
+          <div class="exp-card">
+            <div class="exp-header">
+              <div>
+                <div class="exp-role">Cloud & DevOps Trainee</div>
+                <div class="exp-company">DolfinED · Self-Paced Projects</div>
+              </div>
+              <span class="exp-date">Aug 2025 – Present</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Automated AWS cloud provisioning (VPC, EC2, S3) using Terraform & AWS CLI, achieving a 35% reduction
+                in manual infrastructure setup time.</li>
+              <li>Deployed Dockerized microservices on Kubernetes (Minikube) to simulate scalable production
+                environments; configured Prometheus & Grafana monitoring dashboards.</li>
+              <li>Built Python/Boto3 automation scripts for resource lifecycle management, significantly improving
+                operational efficiency across cloud environments.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item fade-up delay-3">
+          <div class="exp-card">
+            <div class="exp-header">
+              <div>
+                <div class="exp-role">Mobile Network Technologies & Drive Testing</div>
+                <div class="exp-company">By Waleed Elsafoury</div>
+              </div>
+              <span class="exp-date">Jun 2025 – Sep 2025</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Conducted drive tests across 2G (GSM, GPRS, EDGE), 3G (UMTS, HSPA), and 4G LTE/LTE-A networks;
+                improved KPI optimization accuracy by 15%.</li>
+              <li>Applied post-processing techniques to 3G network evaluations, enhancing troubleshooting efficiency and
+                reducing fault-identification turnaround.</li>
+              <li>Assisted in 4G LTE-A network planning and testing, identifying coverage gaps and contributing to
+                measurable improvements in network reliability.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item fade-up delay-1">
+          <div class="exp-card">
+            <div class="exp-header">
+              <div>
+                <div class="exp-role">CCNA Trainee</div>
+                <div class="exp-company">CLS Learning Solutions</div>
+              </div>
+              <span class="exp-date">Jun 2024 – Oct 2024</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Configured and troubleshot Cisco routers and switches across 25+ lab scenarios, achieving a 95%
+                success rate and a 20% reduction in lab resolution time.</li>
+              <li>Mastered IPv4/IPv6 addressing, subnetting, VLANs, STP, and ACLs, building a robust foundation for
+                enterprise-grade network administration.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item fade-up delay-2">
+          <div class="exp-card">
+            <div class="exp-header">
+              <div>
+                <div class="exp-role">Python Trainee</div>
+                <div class="exp-company">Hsoub Academy</div>
+              </div>
+              <span class="exp-date">Jul 2023 – May 2024</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Automated file handling and error logging using Python scripts, reducing debugging overhead by 30% and
+                establishing early scripting best practices.</li>
+              <li>Applied Git version control in collaborative projects, maintaining 100% clean merge history and
+                reinforcing team development workflows.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SERVICES ═══════════ -->
+  <section id="services">
+    <div class="container">
+      <span class="section-label fade-up">Services</span>
+      <h2 class="section-title fade-up delay-1">What I Deliver</h2>
+      <p class="section-subtitle fade-up delay-2">
+        From infrastructure design to automation pipelines — I build and consult
+        on systems that are reliable, observable, and cloud-ready.
+      </p>
+
+      <div class="services-grid">
+
+        <div class="service-card fade-up delay-1">
+          <div class="service-icon">☁️</div>
+          <h3 class="service-title">Cloud Infrastructure & IaC</h3>
+          <p class="service-desc">
+            Design and provision scalable AWS infrastructure using Terraform and Ansible.
+            From VPC architecture to IAM policies — built right the first time,
+            reproducible every time.
+          </p>
+        </div>
+
+        <div class="service-card fade-up delay-2">
+          <div class="service-icon">⚙️</div>
+          <h3 class="service-title">DevOps Pipeline Engineering</h3>
+          <p class="service-desc">
+            Build automated CI/CD pipelines using Jenkins and GitHub Actions.
+            Container orchestration with Docker & Kubernetes, enabling zero-downtime
+            deployments and fast release cycles.
+          </p>
+        </div>
+
+        <div class="service-card fade-up delay-3">
+          <div class="service-icon">📡</div>
+          <h3 class="service-title">Telecom Network Consulting</h3>
+          <p class="service-desc">
+            Network planning, drive testing analysis, and KPI optimization for
+            2G/3G/4G/5G environments. Bridging the gap between Telecom operations
+            and modern cloud-native tooling.
+          </p>
+        </div>
+
+        <div class="service-card fade-up delay-4">
+          <div class="service-icon">🐍</div>
+          <h3 class="service-title">Python Automation & Scripting</h3>
+          <p class="service-desc">
+            Develop custom automation scripts using Python and Boto3 for cloud resource
+            management, infrastructure provisioning, monitoring integrations,
+            and operational workflows.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CAREER OBJECTIVE ═══════════ -->
+  <section id="objective">
+    <div class="container">
+      <span class="section-label fade-up" style="justify-content:center;">Career Objective</span>
+      <div class="objective-card fade-up delay-1">
+        <p class="objective-quote">
+          To establish myself as a <strong>Cloud-Native Network & AI Engineer</strong> —
+          an engineer who doesn't just deploy infrastructure, but makes it
+          <strong>intelligent</strong>. My goal is to apply machine learning and anomaly detection
+          to live network operations, automating failure recovery before it impacts users.
+          I want to build the infrastructure layer that powers the next generation of
+          <strong>5G-connected, AI-driven systems</strong> —
+          and I'm building that foundation, one commit at a time.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CONTACT ═══════════ -->
+  <section id="contact">
+    <div class="container">
+      <span class="section-label fade-up">Contact</span>
+      <h2 class="section-title fade-up delay-1">Let's Build Something.</h2>
+
+      <div class="contact-grid">
+
+        <!-- Left: Info -->
+        <div class="fade-up delay-1">
+          <h3>Get in Touch</h3>
+          <p>
+            Whether you have an opportunity, a project collaboration, or just want to
+            talk cloud and telecom — my inbox is open. I respond within 24 hours.
+          </p>
+
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-item-icon">📧</div>
+              <div class="contact-item-text">
+                <strong>Email</strong>
+                <a href="mailto:yousefmustafa446@gmail.com">yousefmustafa446@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📞</div>
+              <div class="contact-item-text">
+                <strong>Phone</strong>
+                <a href="tel:+201150546317">+20 115 054 6317</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div class="contact-item-text">
+                <strong>Location</strong>
+                <span>15 May City, Cairo, Egypt</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a href="https://www.linkedin.com/in/youssef-mustafa-031279280/" target="_blank" class="social-btn"
+              title="LinkedIn">💼</a>
+            <a href="https://github.com/YousefMO17" target="_blank" class="social-btn" title="GitHub">🐙</a>
+            <a href="#" target="_blank" class="social-btn" title="YouTube">📺</a>
+            <a href="#" target="_blank" class="social-btn" title="Facebook">📘</a>
+          </div>
+        </div>
+
+        <form class="contact-form fade-up delay-2" name="contact" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="contact" />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="your@email.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject">
+              <option value="" disabled selected>Select a topic</option>
+              <option>Job Opportunity</option>
+              <option>Project Collaboration</option>
+              <option>Cloud Consulting</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me about your project or opportunity..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit" id="submit-btn">⚡ Send Message</button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-copy">
+          © 2025 Youssef Mustafa · Crafted with 🤍 in Cairo
+        </span>
+        <a href="#hero" class="footer-back">
+          ↑ Back to top
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
