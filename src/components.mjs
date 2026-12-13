@@ -22,7 +22,7 @@ function edgePath(a, b) {
 const modeText = {
   implemented: 'Implemented architecture',
   planned: 'Planned architecture · not yet built',
-  conceptual: 'Conceptual illustration',
+  conceptual: 'Conceptual · reference architecture, not built by me',
 };
 
 // Interactive architecture diagram. Progressive enhancement: the text list below the SVG
@@ -103,43 +103,37 @@ export function art(kind, seed, label) {
   </div>`;
 }
 
-// Hero centerpiece: the engineering stack as a system map. Solid nodes are backed by completed
-// work; dashed nodes are being learned now. Each node links to its evidence.
-export const stackMap = [
-  { id: 'rf', label: 'Signals', sub: '2G–5G · RF · DIAMETER', x: 120, y: 360, state: 'solid', detail: 'Netova RF planning and drive-test courses (2025); 5G signaling honeypot.', href: '/credentials/' },
-  { id: 'net', label: 'Networks', sub: 'CCNA · TCP/IP · VLANs', x: 300, y: 270, state: 'solid', detail: 'Three Cisco CCNAv7 course completions (2024); 24 h packet capture on MENAWAR.', href: '/credentials/' },
-  { id: 'sys', label: 'Systems', sub: 'Linux · Bash · Python', x: 160, y: 150, state: 'solid', detail: 'Linux and Bash courses at DolfinED; Linux engineering labs 001–004.', href: '/journey/' },
-  { id: 'cloud', label: 'Cloud', sub: 'AWS · Terraform', x: 430, y: 110, state: 'solid', detail: 'AWS provisioned with Terraform in two team capstones and DolfinED labs.', href: '/projects/secure-cloud-native-devsecops-platform/' },
-  { id: 'plat', label: 'Platforms', sub: 'Docker · Kubernetes · CI/CD', x: 560, y: 300, state: 'solid', detail: 'Containers on Kubernetes with GitHub Actions and GitLab CI pipelines.', href: '/projects/intelligent-traffic-management-dashboard/' },
-  { id: 'obs', label: 'Observability', sub: 'Prometheus · Grafana', x: 720, y: 170, state: 'solid', detail: 'Prometheus and Grafana on both capstones; network monitor on MENAWAR.', href: '/projects/menawar/' },
-  { id: 'sec', label: 'Security', sub: 'SOC · IAM · DFIR · cloud', x: 880, y: 330, state: 'learning', detail: 'The destination. Trivy scanning and secrets remediation done; the 100-session academy started December 2026.', href: '/journey/' },
-];
-const stackEdges = [['rf', 'net'], ['net', 'sys'], ['sys', 'cloud'], ['net', 'plat'], ['cloud', 'plat'], ['cloud', 'obs'], ['plat', 'obs'], ['plat', 'sec'], ['obs', 'sec']];
+// Hero topology: the portrait sits at the centre of an animated infrastructure map. Each orbit node
+// is a technology backed by finished work (solid) or currently being learned (dashed).
+export const orbitNodes = [
+  ['AWS', 0, -162, 'solid'], ['Terraform', 1, -126, 'solid'], ['Prometheus', 0, -90, 'solid'], ['Kubernetes', 1, -54, 'solid'],
+  ['Docker', 0, -18, 'solid'], ['Linux', 1, 18, 'solid'], ['Trivy', 0, 54, 'solid'], ['5G · RF', 1, 90, 'solid'],
+  ['SIEM', 0, 126, 'learning'], ['IAM', 1, 162, 'learning'],
+].map(([label, ring, a, state]) => ({ label, ring, a, state }));
 
-export function heroMap() {
-  const by = Object.fromEntries(stackMap.map((n) => [n.id, n]));
-  const edges = stackEdges.map(([a, b], i) => {
-    const A = by[a], B = by[b];
-    const d = `M${A.x},${A.y} Q${(A.x + B.x) / 2 + (i % 2 ? 40 : -40)},${(A.y + B.y) / 2 - 30} ${B.x},${B.y}`;
-    return `<path id="hm-e${i}" d="${d}" class="hm-edge${B.state === 'learning' ? ' hm-edge--learning' : ''}"/>
-      <circle r="3" class="hm-packet"><animateMotion dur="${3 + (i % 3)}s" begin="${i * 0.4}s" repeatCount="indefinite"><mpath href="#hm-e${i}"/></animateMotion></circle>`;
+export function heroTopology(portraitHtml) {
+  const C = 300, R = [252, 312];
+  const pos = (n) => { const r = R[n.ring], t = (n.a * Math.PI) / 180; return { x: +(C + r * Math.cos(t)).toFixed(1), y: +(C + r * Math.sin(t)).toFixed(1) }; };
+  const pts = orbitNodes.map(pos);
+  const links = pts.map((p, i) => {
+    const q = pts[(i + 3) % pts.length];
+    return `<path id="ht-l${i}" d="M${p.x},${p.y} Q${C},${C} ${q.x},${q.y}" class="ht-link"/>
+      <circle r="2.6" class="ht-packet"><animateMotion dur="${(4 + (i % 4) * 0.8).toFixed(1)}s" begin="${(i * 0.6).toFixed(1)}s" repeatCount="indefinite"><mpath href="#ht-l${i}"/></animateMotion></circle>`;
   }).join('');
-  const nodes = stackMap.map((n) => `<a class="hm-node hm-node--${n.state}" href="${n.href}" data-hm="${n.id}" aria-label="${attr(`${n.label} — ${n.sub}. ${n.detail}`)}">
-      <circle cx="${n.x}" cy="${n.y}" r="${n.id === 'sec' ? 34 : 26}" class="hm-dot"/>
-      <circle cx="${n.x}" cy="${n.y}" r="${n.id === 'sec' ? 48 : 38}" class="hm-halo"/>
-      <text x="${n.x}" y="${n.y + (n.id === 'sec' ? 62 : 52)}" text-anchor="middle" class="hm-label">${esc(n.label)}</text>
-      <text x="${n.x}" y="${n.y + (n.id === 'sec' ? 79 : 69)}" text-anchor="middle" class="hm-sub">${esc(n.sub)}</text>
-    </a>`).join('');
-  const details = stackMap.map((n) => `<p data-hm-detail="${n.id}" hidden><strong>${esc(n.label)}.</strong> ${esc(n.detail)}</p>`).join('');
-  return `<figure class="heromap" data-heromap>
-    <svg viewBox="0 0 1000 460" role="group" aria-label="Map of my engineering stack, from signals to security">
-      ${edges}${nodes}
+  const nodes = orbitNodes.map((n, i) => {
+    const p = pts[i], w = n.label.length * 9.6 + 28;
+    return `<g class="ht-node ht-node--${n.state}" transform="translate(${p.x},${p.y})"><rect x="${(-w / 2).toFixed(1)}" y="-17" width="${w.toFixed(1)}" height="34" rx="17"/><text y="5.5" text-anchor="middle">${esc(n.label)}</text></g>`;
+  }).join('');
+  return `<div class="topo">
+    <svg class="topo__svg" viewBox="-100 -70 800 740" aria-hidden="true">
+      <defs><radialGradient id="ht-glow"><stop offset="0" stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="${C}" cy="${C}" r="300" fill="url(#ht-glow)"/>
+      <circle cx="${C}" cy="${C}" r="${R[0]}" class="ht-ring"/><circle cx="${C}" cy="${C}" r="${R[1]}" class="ht-ring ht-ring--outer"/>
+      <g class="ht-spin">${links}</g>${nodes}
     </svg>
-    <figcaption>
-      <span class="heromap__legend"><i class="lg lg--solid"></i>Backed by completed work <i class="lg lg--learning"></i>Learning now</span>
-      <span class="heromap__detail" aria-live="polite"><p data-hm-detail="default">From radio signals to cloud platforms, and now toward security. Select a node.</p>${details}</span>
-    </figcaption>
-  </figure>`;
+    <div class="topo__portrait">${portraitHtml}</div>
+    <p class="topo__legend"><span><i class="lg lg--solid"></i>Used in finished work</span><span><i class="lg lg--learning"></i>Learning now</span></p>
+  </div>`;
 }
 
 export function lightboxShell() {

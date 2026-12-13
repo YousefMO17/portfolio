@@ -1,47 +1,41 @@
-# Quality report — portfolio v3 (13 December 2026)
+# Quality report (v4, 13 December 2026)
 
-All results below were measured on the local build (`scripts/serve.mjs` with gzip, Chromium via
-Playwright). Production numbers on Vercel may differ; re-run after the preview deploy.
+All results below were measured on the local production build (`node src/build.mjs`, served by
+`scripts/serve.mjs` with gzip and the production security headers). The Vercel preview is behind Vercel
+login, so it could not be measured from the build machine.
 
 ## Build and link checks
-`node src/build.mjs && node scripts/check.mjs` → 20 pages, **0 problems** (internal links, image
-`src`/`srcset`, alt text, duplicate ids, private-file leaks). 15 external links listed for review;
-all point to GitHub repositories confirmed to exist via the GitHub API on 13 Dec 2026, LinkedIn, and
-the Wokwi simulation (could not be fetched from the build environment's network; verify manually).
+`node scripts/check.mjs`: 20 pages, 21 HTML files, **0 problems** (internal links, `src`/`srcset`, lightbox
+targets, alt text, duplicate ids, private-file leaks).
 
 ## Accessibility (axe-core 4, WCAG 2.0/2.1/2.2 A+AA + best practices)
-15 pages × dark and light themes: **0 violations** (after fixing heading order and one light-theme
-badge contrast issue). Also: skip link, visible focus rings, keyboard-operable diagrams
-(`role=button`, Enter/Space), native `<dialog>` lightbox with focus return, labelled form fields with
-inline errors and focus on the first invalid field, text alternatives for every diagram,
-`prefers-reduced-motion` honoured. Not tested: real screen readers (VoiceOver/NVDA).
+**0 violations** on 15 pages (home, projects, 7 case studies, about, 3al Server, achievements, credentials,
+contact, 404), with reduced motion. One issue found during the redesign (`aria-label` on a paragraph) was fixed.
 
 ## Responsive
-No horizontal overflow on any of the 15 pages at 360, 390, 430, 768, 1024, 1440 and 1920 px.
-Mobile has its own layouts for navigation, hero, timeline, galleries and journey lists.
+No horizontal overflow at 360, 390, 430, 768, 1024, 1440 and 1920 px on any of those pages. The floating
+navbar never overlaps content (tested).
 
-## Interaction tests (Playwright) — 18/18 passed
-Mobile menu open/Escape close · theme toggle and persistence · CV download returns a PDF · project
-status filter · technology search · empty state · diagram keyboard selection · case-study table of
-contents · lightbox open, arrow navigation, Escape close · credential filter · form validation and
-focus · honeypot blocks submission · no page errors.
-Not tested: a real EmailJS send (the build environment cannot reach api.emailjs.com).
+## Interaction tests (Playwright) — 30/30 passed
+Mobile menu and Escape, no links to the removed journey page, `/journey/` returns 404, CV is a real PDF,
+navbar does not overlap the hero, architecture tabs (click and arrow keys), project filters and search, empty
+state, diagram keyboard selection, case-study TOC, lightbox (open, arrows, Escape), no reel video loaded on
+page load, hover plays one muted preview, reel dialog opens and closes, only one video plays at a time, reel
+topic filter, credential filter, form validation and focus, `/api/contact` 503 when unconfigured, honeypot
+blocks sending, valid message goes through (provider mocked), no page errors.
+
+## Contact function — 12/12 unit tests passed (`npm test`)
+See [CONTACT_SYSTEM.md](CONTACT_SYSTEM.md). Real email delivery is **not yet verified** (needs the Resend key).
 
 ## Lighthouse 12 (local, gzip on)
-| Page | Mobile perf | Desktop perf | A11y | Best practices | SEO |
+| Page | Mobile perf | Desktop perf | Accessibility | Best practices | SEO |
 |---|---|---|---|---|---|
-| `/` | 96 | 100 | 100 | 100 | 100 |
-| `/projects/` | 90 | 100 | 100 | 100 | 100 |
-| `/projects/menawar/` | 90 | 100 | 100 | 100 | 100 |
-| `/journey/` | 100 | 100 | 100 | 100 | 100 |
-| `/achievements/` | 100 | 100 | 100 | 100 | 100 |
-| `/credentials/` | 98 | 100 | 100 | 100 | 100 |
+| `/` | 99 | 100 | 100 | 100 | 100 |
+| `/creator/` | 99 | 100 | 100 | 100 | 100 |
+| DevSecOps case study | 100 | 100 | 100 | 100 | 100 |
 
-CLS is 0–0.002 everywhere. Mobile LCP is 1.5–3.7 s under simulated slow 4G; the largest cost on
-`/projects/` and case studies is the 1280-px cover image and the headline entrance animation.
-Trade-off accepted for now; a 960-px intermediate image size would recover a few points.
+CLS 0.000–0.002. Mobile LCP 1.5–2.2 s (simulated slow 4G).
 
 ## Weight
-CSS 10 KB gzip · JS 5 KB gzip · fonts 4 WOFF2 files (120 KB total, two preloaded) · images WebP,
-2.9 MB total across 78 files, served by `srcset`. Channel intro video 1.5 MB (H.264, 10 s),
-`preload="none"`, so it downloads only when someone presses play.
+CSS ~13 KB gzip · JS ~7 KB gzip · fonts 2 WOFF2 files · images WebP. Reel previews are 74–162 KB each,
+5 s, silent, `preload="none"`, loaded only on hover or tap. Channel intro 1.5 MB, `preload="none"`.

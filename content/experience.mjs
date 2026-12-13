@@ -13,11 +13,6 @@ export const experience = [
     evidence: ['dolfined-rhcsa-admin-1', 'dolfined-aws-core-services'],
   },
   {
-    title: 'Self-directed Cybersecurity Engineering Academy', org: 'Independent study', dates: 'Dec 2026 – Present', kind: 'programme', current: true,
-    points: ['Structured 100-session curriculum. Session C001 has started; progress is tracked on the Engineering Journey page.'],
-    link: { href: '/journey/', label: 'See the journey' },
-  },
-  {
     title: 'Electrical Power Summer Intern', org: 'Ezz Steel, Cairo', dates: 'Jul – Aug 2026', kind: 'internship',
     points: ['Trained in industrial power distribution, control systems, condition monitoring and troubleshooting in steel production.'],
     evidence: ['ezz-steel-internship'],

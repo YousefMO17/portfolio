@@ -5,20 +5,6 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(pointer: fine)').matches;
 
-  // Theme toggle
-  const themeBtn = $('[data-theme-toggle]');
-  const syncThemeLabel = () => {
-    const t = document.documentElement.getAttribute('data-theme');
-    themeBtn?.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-  };
-  syncThemeLabel();
-  themeBtn?.addEventListener('click', () => {
-    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    const apply = () => { document.documentElement.setAttribute('data-theme', next); syncThemeLabel(); };
-    if (document.startViewTransition && !reduce.matches) document.startViewTransition(apply); else apply();
-    try { localStorage.setItem('theme', next); } catch (e) { /* ignore */ }
-  });
-
   // Mobile navigation
   const navBtn = $('[data-nav-toggle]'), navList = $('[data-nav-list]');
   const closeNav = () => { navBtn?.setAttribute('aria-expanded', 'false'); navList?.classList.remove('is-open'); };
@@ -33,8 +19,14 @@
 
   // Header state + reading progress
   const header = $('[data-header]'), bar = $('[data-progress]');
+  header?.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+  let lastY = scrollY;
   const onScroll = () => {
     header?.classList.toggle('is-scrolled', scrollY > 8);
+    const navOpen = navList?.classList.contains('is-open');
+    if (!navOpen) header?.classList.toggle('is-hidden', scrollY > 260 && scrollY > lastY + 2);
+    if (scrollY < lastY - 2 || scrollY < 260) header?.classList.remove('is-hidden');
+    lastY = scrollY;
     if (bar && document.body.classList.contains('is-case')) {
       const h = document.documentElement.scrollHeight - innerHeight;
       bar.style.setProperty('--read', h > 0 ? Math.min(1, scrollY / h).toFixed(4) : 0);
@@ -45,8 +37,8 @@
   // Headline word split
   $$('[data-split]').forEach((el) => {
     const words = el.textContent.trim().split(/\s+/);
-    el.setAttribute('aria-label', el.textContent.trim());
-    el.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${w.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span></span>`).join(' ');
+    const full = el.textContent.trim().replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    el.innerHTML = `<span class="sr-only">${full}</span>` + words.map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${w.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span></span>`).join(' ');
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-split')));
   });
 
@@ -76,18 +68,85 @@
   const syncMotion = () => $$('svg').forEach((s) => { if (reduce.matches && s.pauseAnimations) s.pauseAnimations(); else if (s.unpauseAnimations) s.unpauseAnimations(); });
   syncMotion(); reduce.addEventListener?.('change', syncMotion);
 
-  // Hero system map details
-  $$('[data-heromap]').forEach((fig) => {
-    const show = (id) => {
-      $$('[data-hm-detail]', fig).forEach((p) => { p.hidden = p.dataset.hmDetail !== id; });
-      $$('[data-hm]', fig).forEach((n) => n.classList.toggle('is-active', n.dataset.hm === id));
-    };
-    $$('[data-hm]', fig).forEach((n) => {
-      n.addEventListener('mouseenter', () => show(n.dataset.hm));
-      n.addEventListener('focus', () => show(n.dataset.hm));
-    });
-    fig.addEventListener('mouseleave', () => show('default'));
+  // Hero headline: words fade in from blur (text-generate effect)
+  $$('[data-generate]').forEach((el) => {
+    const text = el.textContent.trim();
+    const e = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    el.innerHTML = `<span class="sr-only">${e(text)}</span>` + text.split(/\s+/).map((w, i) => `<span class="gw" aria-hidden="true" style="--i:${i}">${e(w)}</span>`).join(' ');
+    requestAnimationFrame(() => el.classList.add('is-generated'));
   });
+
+  // Spotlight cards follow the pointer
+  if (finePointer) {
+    document.addEventListener('pointermove', (e) => {
+      const c = e.target.closest?.('[data-spot]');
+      if (!c) return;
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--x', `${e.clientX - r.left}px`);
+      c.style.setProperty('--y', `${e.clientY - r.top}px`);
+    }, { passive: true });
+  }
+
+  // Architecture tabs (WAI-ARIA tabs pattern with arrow keys)
+  $$('[data-tabs]').forEach((wrap) => {
+    const tabs = $$('[role="tab"]', wrap);
+    const activate = (t, focus) => {
+      tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => activate(t));
+      t.addEventListener('keydown', (e) => {
+        const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (k) { e.preventDefault(); activate(tabs[(i + k + tabs.length) % tabs.length], true); }
+        if (e.key === 'Home') { e.preventDefault(); activate(tabs[0], true); }
+        if (e.key === 'End') { e.preventDefault(); activate(tabs[tabs.length - 1], true); }
+      });
+    });
+  });
+
+  // Reels: silent hover preview (fine pointers); tap or click opens the preview dialog. Video files
+  // load only on demand, only one plays at a time and nothing autoplays with sound.
+  const reelBtns = $$('[data-reel-open]');
+  let playing = null;
+  const stopPreview = () => { if (playing) { $('video', playing).pause(); playing.classList.remove('is-playing'); playing = null; } };
+  if (finePointer && !reduce.matches) reelBtns.forEach((b) => {
+    b.addEventListener('mouseenter', () => {
+      stopPreview();
+      const v = $('video', b);
+      if (!v.getAttribute('src')) v.src = v.dataset.src;
+      v.currentTime = 0;
+      v.play().then(() => {
+        if (document.querySelector('[data-reelbox]')?.open || !b.matches(':hover')) { v.pause(); return; }
+        b.classList.add('is-playing'); playing = b;
+      }).catch(() => {});
+    });
+    b.addEventListener('mouseleave', stopPreview);
+  });
+  const rb = $('[data-reelbox]');
+  if (rb) {
+    const rv = $('[data-rb-video]', rb), rt = $('[data-rb-text]', rb);
+    let opener = null;
+    const safe = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    reelBtns.forEach((b) => b.addEventListener('click', () => {
+      stopPreview(); opener = b;
+      rv.src = b.dataset.preview; rv.setAttribute('aria-label', `Silent preview: ${b.dataset.title}`);
+      rt.innerHTML = `<p class="kicker">5-second silent preview</p><h2>${safe(b.dataset.title)}</h2><p>${safe(b.dataset.summary)}</p><p class="note">The full episode, with Arabic voice-over, is on the channel.</p><div class="cta-row"><a class="btn btn--primary" href="https://www.instagram.com/3al_server/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a><a class="btn" href="https://www.youtube.com/@3alserver" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (opens in a new tab)</span></a></div>`;
+      rb.showModal();
+      if (!reduce.matches) rv.play().catch(() => {});
+    }));
+    $('[data-rb-close]', rb).addEventListener('click', () => rb.close());
+    rb.addEventListener('click', (e) => { if (e.target === rb) rb.close(); });
+    rb.addEventListener('close', () => { rv.pause(); rv.src = ''; opener?.focus(); });
+  }
+  const rf = $('[data-reel-filter]');
+  if (rf) {
+    const btns = $$('[data-topic-filter]', rf);
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $$('[data-reel]', rf).forEach((r) => { r.hidden = b.dataset.topicFilter !== 'all' && r.dataset.topic !== b.dataset.topicFilter; if (!r.hidden) r.classList.add('is-revealed'); });
+    }));
+  }
 
   // Architecture diagrams
   $$('[data-diagram]').forEach((fig) => {
@@ -218,12 +277,15 @@
     secs.forEach((s) => tio.observe(s));
   }
 
-  // Contact form → EmailJS REST API (no third-party script). Public key is designed to be public.
+  // Contact form → /api/contact (server-side validation, rate limiting, delivery through Resend).
+  // If that function is not configured yet (503) or absent (404/405), the browser falls back to
+  // EmailJS's REST API so messages still arrive. The EmailJS public key is designed to be public.
   const form = $('[data-contact-form]');
   if (form) {
     const EMAILJS = { service_id: 'service_f6yq9zj', template_id: 'template_gfs8ehd', user_id: 'LsvBy0n0DqhpYHLOl' };
     const status = $('[data-form-status]', form);
     const started = Date.now();
+    let sending = false;
     const setErr = (field, msg) => {
       field.setAttribute('aria-invalid', msg ? 'true' : 'false');
       let el = field.parentElement.querySelector('.err');
@@ -237,33 +299,41 @@
       const check = (f, ok, msg) => { setErr(f, ok ? '' : msg); if (!ok && !first) first = f; };
       check(form.name, form.name.value.trim().length >= 2, 'Please enter your name.');
       check(form.email, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.value.trim()), 'Please enter a valid email address.');
-      check(form.subject, !!form.subject.value, 'Please choose a topic.');
+      check(form.subject, form.subject.value.trim().length >= 2, 'Please add a subject.');
       check(form.message, form.message.value.trim().length >= 20, 'Please write at least 20 characters.');
       return first;
     };
+    const say = (html, ok) => { status.className = 'form__status ' + (ok ? 'is-ok' : 'is-err'); status.innerHTML = html; };
+    const fail = 'Sorry, the message did not send. Please email me at <a href="mailto:yousefmustafa446@gmail.com">yousefmustafa446@gmail.com</a>.';
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (sending) return; // no duplicate submissions while one is in flight
       status.className = 'form__status'; status.textContent = '';
       const bad = validate();
       if (bad) { bad.focus(); return; }
-      // Simple anti-spam: honeypot field and a minimum time on page.
-      if (form.website.value || Date.now() - started < 3000) { status.textContent = 'Message could not be sent. Please email me directly.'; status.classList.add('is-err'); return; }
-      const btn = form.querySelector('button[type="submit"]');
-      btn.disabled = true; btn.textContent = 'Sending…';
       const v = (k) => form[k].value.trim();
+      const payload = { name: v('name'), email: v('email'), organization: v('organization'), subject: v('subject'), message: v('message'), website: form.website.value, elapsed: Date.now() - started };
+      const btn = form.querySelector('button[type="submit"]');
+      sending = true; btn.disabled = true; btn.textContent = 'Sending…';
       try {
-        const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...EMAILJS, template_params: { name: v('name'), email: v('email'), subject: v('subject'), message: v('message'), from_name: v('name'), from_email: v('email'), reply_to: v('email') } }),
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        let res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(() => null);
+        let data = res ? await res.json().catch(() => ({})) : {};
+        if (!res || [404, 405, 503].includes(res.status)) {
+          if (payload.website || payload.elapsed < 3000) throw new Error('spam');
+          const message = `${payload.organization ? 'Organization: ' + payload.organization + '\n\n' : ''}${payload.message}`;
+          res = await fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...EMAILJS, template_params: { name: payload.name, email: payload.email, subject: payload.subject, message, from_name: payload.name, from_email: payload.email, reply_to: payload.email } }) });
+          data = {};
+        }
+        if (!res.ok) {
+          if (data.fields) Object.entries(data.fields).forEach(([k, m]) => { if (form[k]) setErr(form[k], m); });
+          say(data.error ? data.error.replace(/[<>&]/g, '') : fail, false);
+          return;
+        }
         form.reset();
-        status.textContent = 'Thank you. Your message was sent and I will reply by email.';
-        status.classList.add('is-ok');
-      } catch (err) {
-        status.innerHTML = 'Sorry, the message did not send. Please email me at <a href="mailto:yousefmustafa446@gmail.com">yousefmustafa446@gmail.com</a>.';
-        status.classList.add('is-err');
-      } finally { btn.disabled = false; btn.textContent = 'Send message'; }
+        say('Thank you. Your message was sent and I will reply by email.', true);
+      } catch (err) { say(fail, false); }
+      finally { sending = false; btn.disabled = false; btn.textContent = 'Send message'; }
     });
   }
 })();

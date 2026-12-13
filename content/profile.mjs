@@ -24,7 +24,9 @@ export const profile = {
     instagram: 'https://www.instagram.com/3al_server/',
   },
   portrait: {
-    hero: { src: '/images/profile/portrait-award', widths: [640, 1024], w: 1024, h: 1280,
+    hero: { src: '/images/profile/portrait-night', widths: [480, 680], w: 680, h: 850,
+      alt: 'Youssef Mustafa at night by a lit marina, wearing a beige sweater and a black vest, smiling at the camera' },
+    award: { src: '/images/profile/portrait-award', widths: [640, 1024], w: 1024, h: 1280,
       alt: 'Youssef Mustafa in a dark suit, smiling and holding the MENAWAR project plaque at MTI University' },
     about: { src: '/images/profile/portrait-evening', widths: [640, 730], w: 730, h: 800,
       alt: 'Youssef Mustafa outdoors in the evening by the water, wearing a beige sweater and dark vest' },
@@ -42,13 +44,13 @@ export const profile = {
     ],
   },
   focus: [
-    { title: 'Cybersecurity engineering', body: 'Primary direction. Security architecture, SOC and detection, identity, DFIR — studied through a structured 100-session academy that started in December 2026.' },
+    { title: 'Cybersecurity engineering', body: 'Primary direction. Security architecture, SOC and detection, identity and cloud security. Built on top of the infrastructure work, never instead of it.' },
     { title: 'Cloud & infrastructure', body: 'Hands-on today. AWS provisioned with Terraform, containers on Docker and Kubernetes, CI/CD with Trivy scanning and Prometheus/Grafana monitoring.' },
     { title: 'Networks & telecom', body: 'The foundation. CCNA training, 2G–5G RF and drive-test courses, DIAMETER signaling and KPI analysis.' },
   ],
   aboutParagraphs: [
     'I study Electrical and Communications Engineering at MTI University and expect to graduate in July 2027. Over the last two years I trained as a cloud and DevOps trainee at DolfinED and in the Digital Egypt Pioneers Initiative (DEPI), and worked on team projects that run real workloads on AWS with Terraform, Kubernetes and CI/CD.',
-    'Security is where I am heading. I started a self-directed Cybersecurity Engineering Academy in December 2026, and this site tracks that work openly: what is done, what is in progress and what is still a plan. Nothing on the roadmap is shown as finished until it is.',
+    'Security is where I am heading. Pipelines that scan images before they ship, secrets that never reach a repository, honeypots that study attackers: the security work so far grew out of infrastructure I built myself. Anything still in progress is labelled that way on this site.',
     'I use AI assistants (ChatGPT for learning and review, Claude for larger implementation work such as this website) as tools. My part is to define the requirements, understand the architecture, read and change the configurations, validate them and troubleshoot what breaks.',
   ],
 };

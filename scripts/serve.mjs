@@ -4,6 +4,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { join, extname, normalize } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
+import contactHandler from '../api/contact.js';
 
 // Apply the same global security headers as production (from vercel.json).
 const SEC = Object.fromEntries(JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url))).headers[0].headers
@@ -14,6 +15,8 @@ const PORT = Number(process.argv[2] || process.env.PORT || 4321);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.pdf': 'application/pdf', '.xml': 'application/xml', '.txt': 'text/plain', '.json': 'application/json', '.mp4': 'video/mp4' };
 
 createServer(async (req, res) => {
+  // Local stand-in for the Vercel function (uses RESEND_API_KEY / CONTACT_TO from your shell if set).
+  if (req.url.startsWith('/api/contact')) { Object.entries(SEC).forEach(([k, v]) => res.setHeader(k, v)); return contactHandler(req, res); }
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   p = normalize(p).replace(/^(\.\.[/\\])+/, '');
   let file = join(ROOT, p);

@@ -21,7 +21,7 @@ export const skillGroups = [
     s('AWS EC2', 'applied', 'DEPI capstone, DevSecOps capstone'), s('AWS VPC', 'applied', 'Terraform on AWS'), s('AWS IAM (least privilege)', 'applied', 'DevSecOps capstone'),
     s('AWS S3', 'trained', 'DolfinED'), s('AWS Lambda', 'trained', 'AWS Builder Lab'), s('AWS CloudFront', 'trained', 'AWS Builder Lab'),
     s('RDS · ELB · Auto Scaling · Route 53', 'trained', 'DolfinED'), s('SQS · SNS', 'trained', 'DolfinED'), s('CloudWatch', 'trained', 'DolfinED'),
-    s('AWS CLI · Boto3', 'applied', 'DolfinED automation'), s('CloudTrail · GuardDuty · Security Hub · KMS', 'planned', 'P10'),
+    s('AWS CLI · Boto3', 'applied', 'DolfinED automation'), s('CloudTrail · GuardDuty · Security Hub · KMS', 'planned'),
   ] },
   { title: 'Infrastructure & delivery', skills: [
     s('Terraform', 'applied', 'Two capstones'), s('Docker · Compose', 'applied', 'Several projects'), s('Kubernetes', 'applied', 'Capstones'),
@@ -40,13 +40,13 @@ export const skillGroups = [
   ] },
   { title: 'Security', skills: [
     s('Secrets handling', 'applied', 'MENAWAR key remediation'), s('Container vulnerability scanning', 'applied', 'Trivy in CI'),
-    s('Honeypots & deception', 'applied', 'Signaling trap, tarpit'), s('Security foundations · CIA · controls', 'learning', 'C001'),
-    s('Cryptography · PKI', 'planned', 'C003–C005'), s('SIEM · Wazuh · Splunk · Sentinel', 'planned', 'P03'), s('Active Directory · Kerberos', 'planned', 'P02'),
-    s('Detection: Sigma · KQL · SPL · YARA', 'planned', 'P06'), s('DFIR: Autopsy · Volatility', 'planned', 'P07'), s('MITRE ATT&CK · NIST CSF', 'planned'),
+    s('Honeypots & deception', 'applied', 'Signaling trap, tarpit'), s('Security foundations · CIA · controls', 'learning'),
+    s('Cryptography · PKI', 'planned'), s('SIEM · Wazuh · Splunk · Sentinel', 'planned'), s('Active Directory · Kerberos', 'planned'),
+    s('Detection: Sigma · KQL · SPL · YARA', 'planned'), s('DFIR: Autopsy · Volatility', 'planned'), s('MITRE ATT&CK · NIST CSF', 'planned'),
   ] },
   { title: 'Automation & code', skills: [
     s('Python', 'applied', 'Most projects'), s('Bash', 'trained', 'DolfinED Bash course'), s('SQL (PostgreSQL)', 'trained', 'CV'),
     s('REST APIs · JSON · YAML', 'applied', 'Red Planet Lab, pipelines'), s('FastAPI · Flask · Streamlit', 'applied', 'Projects'), s('Git · GitHub', 'applied', 'All projects'),
-    s('PowerShell · Regex', 'planned', 'Crash courses'),
+    s('PowerShell · Regex', 'planned'),
   ] },
 ];

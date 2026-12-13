@@ -29,21 +29,10 @@ entry that has been verified, set `published: true`.
 3. Run `scripts/process-images.sh /path/to/data` (needs ImageMagick). It strips EXIF/GPS.
 4. Reference it as `/images/projects/athar-rover-v1` with `widths: [640, 1280]` and real alt text.
 
-## Update engineering progress
-`content/journey.mjs`:
-- Finished a session: add its id to `sessionsCompleted` (e.g. `'C001'`), move `sessionsInProgress` to the next.
-- Labs, projects, questions: edit `done` in `metrics`.
-- Linux labs: change `linuxLabsDone`.
-- Cloud milestone: change `state` in `cloudRoadmap`.
-- Change `progressUpdated`.
-
 ## Add a cybersecurity or Linux lab write-up
 Add an entry to `labs` in `content/journal.mjs` using the template in that file, with `published: true`.
 Never publish flags, platform answers or credentials. The `/journal/` page renderer is stubbed in
 `journal()` in `src/build.mjs`; implement it when the first entry is ready.
-
-## Complete a crash course
-Add the course number to `crashCompleted` in `content/journey.mjs`.
 
 ## Add a certificate
 1. Add the image to `scripts/process-images.sh` under Credentials (mask IDs if needed) and run it.
@@ -52,13 +41,28 @@ Add the course number to `crashCompleted` in `content/journey.mjs`.
 
 ## Add a competition
 Add an entry to `content/achievements.mjs` with a gallery of real photos; mark photos showing other
-people with `people: true` and get their consent before production.
+people with `people: true`; do not name teammates without their approval.
 
-## Update the 3al Server creator section
-Edit `content/creator.mjs` (summary, note, links). Replace the intro at `public/media/3al-server-intro.mp4`
-(re-encode with `ffmpeg -i in.mp4 -map_metadata -1 -c:v libx264 -crf 24 -c:a aac -movflags +faststart out.mp4`)
-and the poster and logo WebPs in `public/images/creator/`. Add episodes only once they are published;
-no follower or view counts unless they are real and dated.
+## Add a 3al Server reel
+1. Pick the final export (1080 × 1920 MP4). Never use drafts, raw voice files or scripts.
+2. Make a poster frame and a 5-second silent preview (ffmpeg; replace `T` with a good moment in seconds):
+   ```bash
+   ffmpeg -ss T -i final.mp4 -frames:v 1 -vf scale=540:-2 -c:v libwebp -quality 74 public/images/reels/reel-<id>-540.webp
+   ffmpeg -ss T -i final.mp4 -t 5 -an -vf "scale=360:-2,fps=24" -c:v libx264 -crf 30 -preset slow \
+     -pix_fmt yuv420p -movflags +faststart -map_metadata -1 public/media/reels/reel-<id>-preview.mp4
+   ```
+   Look at the poster before using it (no black or mid-transition frames).
+3. Add an entry to `reels` in `content/creator.mjs`: `id`, `title`, `titleAr`, `topic`, `duration`,
+   `summary`, `related`, and once it is posted, `status: 'published'`, `date`, `instagram` / `youtube` URLs.
+   `featured: true` shows it on the home page. `public: false` keeps it out of the build
+   (preview it locally with `INCLUDE_DRAFTS=1 node src/build.mjs`).
+4. Full episodes stay on Instagram and YouTube; the site only hosts the short silent preview.
+5. Never add follower, view or like counts unless they are real and dated.
+
+## Update the channel intro or logo
+Replace `public/media/3al-server-intro.mp4` (re-encode with
+`ffmpeg -i in.mp4 -map_metadata -1 -c:v libx264 -crf 24 -c:a aac -movflags +faststart out.mp4`)
+and the WebPs in `public/images/creator/`.
 
 ## Publish an article
 Add to `articles` in `content/journal.mjs` with `published: true` (renderer stub as for labs).
@@ -68,7 +72,7 @@ Overwrite `public/documents/Youssef_Mustafa_CV.pdf` with the new **current** CV 
 and update `profile.cv.updated` in `content/profile.mjs`.
 
 ## Change contact links
-`content/profile.mjs` → `links` (email, GitHub, LinkedIn, YouTube, Instagram). The contact form's EmailJS IDs are in `public/js/site.js`.
+`content/profile.mjs` → `links` (email, GitHub, LinkedIn, YouTube, Instagram). The contact form is described in [CONTACT_SYSTEM.md](CONTACT_SYSTEM.md).
 
 ## Redeploy
 Push to `main` (Vercel auto-deploys) or run `vercel --prod` from the repo root. See

@@ -20,12 +20,18 @@ Not a frontend, backend, full-stack or dedicated DevOps engineer. Never present 
 
 ## Structure
 Content: `content/*.mjs`. Templates: `src/`. Static: `public/`. Output: `dist/` (git-ignored).
-Design: charcoal/navy, off-white, restrained teal, brass; Instrument Serif / Geist / JetBrains Mono;
-no neon, no matrix effects, no fake stats, no percentages for skills.
+Contact backend: `api/contact.js` (Vercel function, Resend; EmailJS fallback). Tests: `npm test`.
+Design (v4, owner-approved): dark-first midnight navy, blue/cyan/indigo accents, Geist + JetBrains Mono,
+bento grid, spotlight cards, technical grid, inspired by adrianhajdin/portfolio (no licence there, so
+no code copied). No neon overload, no matrix effects, no fake stats, no percentages for skills.
+The Engineering Journey is private: do not publish the roadmap, sessions, labs or crash-course lists.
+Harris SIEM and 5G Core Health Monitor stay hidden (owner's decision).
+3al Server reels: posters and 5 s silent previews only; reel animations are never project evidence.
 
 ## Commands
 - Build: `node src/build.mjs`
 - Check (links, alt text, leaks): `node scripts/check.mjs`
+- Contact function tests: `npm test`
 - Serve: `node scripts/serve.mjs` → http://localhost:4321
 - Images: `scripts/process-images.sh /path/to/private/data`
 - Social card: `node scripts/make-social.mjs` (needs Playwright)

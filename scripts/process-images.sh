@@ -31,6 +31,9 @@ webp() {
 convert "$DATA/photos for me/5834715756430562059.jpg" -auto-orient \( +clone -crop 215x140+300+1062 -blur 0x5 \) -geometry +300+1062 -composite "$TMP/portrait-award.png"
 webp "$TMP/portrait-award.png" "$OUT/profile/portrait-award" 640 1024
 webp "$DATA/photos for me/5834715756430562053.jpg" "$OUT/profile/portrait-evening" 640 730
+# Hero portrait (Dec 2026, supplied by the owner): zoomed 4:5 crop around the head and torso.
+convert "$DATA/photos for me/portrait-night-dec2026.jpg" -strip -crop 600x750+180+360 +repage "$TMP/portrait-night.png"
+webp "$TMP/portrait-night.png" "$OUT/profile/portrait-night" 480 680
 
 # NASA Space Apps 2026 — Red Planet Lab
 webp "$DATA/nasa hackthon/1794894644920.jpeg" "$OUT/competitions/nasa/mola-terrain-render"
