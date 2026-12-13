@@ -26,10 +26,10 @@ markup. Options considered:
 
 | Route | Source |
 |---|---|
-| `/` | Home: hero, system map, selected work, focus, MENAWAR diagram, ATHAR, skills, timeline, competitions, journey metrics, contact |
+| `/` | Home: hero, system map, selected work, focus, MENAWAR diagram, ATHAR, skills, timeline, competitions, journey metrics, 3al Server creator section, contact |
 | `/projects/` | Project explorer (status, area and technology filters) + planned academy projects |
 | `/projects/<slug>/` | Case study for every `published: true` project |
-| `/about/` | About, education, full timeline, skills, how I work with AI |
+| `/about/` | About, education, full timeline, skills, how I work with AI, 3al Server creator section |
 | `/journey/` | Five tracks, 100 sessions, 12 projects + CAP-01 + ATHENA, 300 labs, 240 Linux labs, cloud roadmap, 30 crash courses |
 | `/achievements/` | IEEE IC-SIT 2026 and NASA Space Apps 2026 with galleries |
 | `/credentials/` | 19 certificates with filters and full-screen viewer |

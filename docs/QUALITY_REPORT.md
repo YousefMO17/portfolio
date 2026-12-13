@@ -43,4 +43,5 @@ Trade-off accepted for now; a 960-px intermediate image size would recover a few
 
 ## Weight
 CSS 10 KB gzip · JS 5 KB gzip · fonts 4 WOFF2 files (120 KB total, two preloaded) · images WebP,
-2.9 MB total across 78 files, served by `srcset`.
+2.9 MB total across 78 files, served by `srcset`. Channel intro video 1.5 MB (H.264, 10 s),
+`preload="none"`, so it downloads only when someone presses play.

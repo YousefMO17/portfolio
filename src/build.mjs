@@ -12,6 +12,7 @@ import { achievements } from '../content/achievements.mjs';
 import { skillGroups, levels } from '../content/skills.mjs';
 import * as J from '../content/journey.mjs';
 import { labs, articles } from '../content/journal.mjs';
+import { creator } from '../content/creator.mjs';
 
 const DIST = join(ROOT, 'dist');
 rmSync(DIST, { recursive: true, force: true });
@@ -105,6 +106,27 @@ function metricsBlock() {
       <p class="metric__note">${esc(m.note)}</p>
     </div>`;
   }).join('')}</div>`;
+}
+
+function creatorBlock(num, headingId) {
+  return `<section class="section creator" aria-labelledby="${headingId}">
+  <div class="creator__grid">
+    <div class="creator__text" data-reveal>
+      <p class="kicker"><span class="kicker__n">${num}</span>Outside the lab · content creator</p>
+      <h2 id="${headingId}" class="display-s">${esc(creator.name)} <span class="creator__ar" lang="ar" dir="rtl">${esc(creator.nameAr)}</span></h2>
+      <p class="lead-s">${esc(creator.summary)}</p>
+      <ul class="link-list creator__links">${creator.links.map((l) => `<li>${link(l.href, l.label)}</li>`).join('')}</ul>
+      <p class="note">Started ${esc(creator.started)}. ${esc(creator.note)}</p>
+    </div>
+    <figure class="creator__media" data-reveal>
+      <video controls preload="none" playsinline poster="${creator.intro.poster}-1280.webp" aria-label="${attr(creator.intro.label)}" width="1280" height="720">
+        <source src="${creator.intro.src}" type="video/mp4">
+      </video>
+      <figcaption>Channel intro · ${esc(creator.intro.duration)} · with sound</figcaption>
+      <div class="creator__logo">${img(creator.logo.src, { widths: creator.logo.widths, alt: creator.logo.alt, sizes: '160px' })}</div>
+    </figure>
+  </div>
+</section>`;
 }
 
 // ─────────────────────────── Home ───────────────────────────
@@ -209,9 +231,11 @@ function home() {
   <p class="section-more"><a class="arrow" href="/journey/">Open the full roadmap</a></p>
 </section>
 
+${creatorBlock('09', 'creator-title')}
+
 <section class="section contact-cta" aria-labelledby="contact-title">
   <div data-reveal>
-    <p class="kicker"><span class="kicker__n">09</span>Contact</p>
+    <p class="kicker"><span class="kicker__n">10</span>Contact</p>
     <h2 id="contact-title" class="display">Looking for a junior security or cloud engineer from mid-2027?</h2>
     <p class="lead">I am open to graduate roles, internships and project collaboration. Email is the fastest way to reach me.</p>
     <div class="cta-row">
@@ -338,7 +362,8 @@ function about() {
     <p>I learn with ChatGPT (explanations, mathematics, design reviews) and use Claude and other coding assistants for larger implementation work: configuration, infrastructure code, tests and documentation, including this website.</p>
     <p>My job in that loop is to define the requirements, understand how the components talk to each other, read and change the configuration, validate it, check its security and troubleshoot failures. I do not present AI-generated code as code I wrote line by line, and this site is not evidence that I am a frontend developer.</p>
   </div>
-</section>`;
+</section>
+${creatorBlock('05', 'about-creator-title')}`;
   page('/about/', { title: 'About', description: 'About Youssef Mustafa: education at MTI, cloud and DevOps training, internships, skills by evidence and how I work.', body });
 }
 
@@ -474,6 +499,8 @@ function contact() {
       <li><a href="mailto:${profile.links.email}">${esc(profile.links.email)}</a></li>
       <li>${link(profile.links.linkedin, 'LinkedIn')}</li>
       <li>${link(profile.links.github, 'GitHub')}</li>
+      <li>${link(profile.links.youtube, 'YouTube · 3al Server')}</li>
+      <li>${link(profile.links.instagram, 'Instagram · 3al Server')}</li>
       <li><a href="${profile.cv.href}" download>Download CV (PDF)</a></li>
     </ul>
     <p class="note">Based in ${esc(profile.location)}.</p>

@@ -8,7 +8,7 @@ owner's request; findings below were checked with commands, not assumed.
 |---|---|
 | Dependencies | **None at runtime or build time.** No `node_modules`, no lockfile, nothing to patch. |
 | Third-party scripts | **None.** v2 loaded the EmailJS SDK from jsDelivr and Google Fonts; v3 calls the EmailJS REST API with `fetch` and self-hosts fonts. |
-| Content Security Policy | `default-src 'self'`; scripts only from self (no inline scripts, no `eval`); `connect-src` adds only `https://api.emailjs.com`; `frame-ancestors 'none'`; `object-src 'none'`. `style-src-attr 'unsafe-inline'` is allowed for CSS custom properties in `style=""` attributes (no script risk). Verified locally with zero CSP violations across all pages. |
+| Content Security Policy | `default-src 'self'`; scripts only from self (no inline scripts, no `eval`); `media-src 'self'` for the self-hosted channel intro; `connect-src` adds only `https://api.emailjs.com`; `frame-ancestors 'none'`; `object-src 'none'`. `style-src-attr 'unsafe-inline'` is allowed for CSS custom properties in `style=""` attributes (no script risk). Verified locally with zero CSP violations across all pages. |
 | Other headers | HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (camera, mic, geolocation, payment, USB off), `COOP: same-origin`, `X-Frame-Options: DENY`. |
 | XSS | All content is escaped at build time by `esc()`. The only runtime `innerHTML` writes use build-time content (diagram descriptions, headline words, a fixed error message), never user input. |
 | Secrets | `git grep` over the full history found no API keys, tokens or private keys. The EmailJS *public* key is designed to be exposed in the browser. |
@@ -23,7 +23,7 @@ owner's request; findings below were checked with commands, not assumed.
 ## Residual risks and follow-ups
 1. **Git history** still contains the v2 site with the phone number. It was already public; rewriting
    history would need a force-push, which was not done. Decide whether that matters.
-2. **Team photos** (IEEE award photo, NASA team selfie) show other people. Ask teammates before
-   production deploy, or remove those two gallery entries.
+2. **Team photos** (IEEE award photo, NASA team selfie) show other people. Resolved: the owner
+   confirmed the teammates agreed (December 2026). Teammates are still not named without approval.
 3. **Downloadable CV** contains the phone number by the owner's choice.
 4. EmailJS abuse protection depends on dashboard settings outside this repo (see above).

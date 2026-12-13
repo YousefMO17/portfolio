@@ -20,6 +20,8 @@ export const profile = {
     email: 'yousefmustafa446@gmail.com',
     github: 'https://github.com/YousefMO17',
     linkedin: 'https://www.linkedin.com/in/youssef-mustafa-031279280/',
+    youtube: 'https://www.youtube.com/@3alserver',
+    instagram: 'https://www.instagram.com/3al_server/',
   },
   portrait: {
     hero: { src: '/images/profile/portrait-award', widths: [640, 1024], w: 1024, h: 1280,

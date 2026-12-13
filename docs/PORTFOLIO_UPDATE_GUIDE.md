@@ -54,6 +54,12 @@ Add the course number to `crashCompleted` in `content/journey.mjs`.
 Add an entry to `content/achievements.mjs` with a gallery of real photos; mark photos showing other
 people with `people: true` and get their consent before production.
 
+## Update the 3al Server creator section
+Edit `content/creator.mjs` (summary, note, links). Replace the intro at `public/media/3al-server-intro.mp4`
+(re-encode with `ffmpeg -i in.mp4 -map_metadata -1 -c:v libx264 -crf 24 -c:a aac -movflags +faststart out.mp4`)
+and the poster and logo WebPs in `public/images/creator/`. Add episodes only once they are published;
+no follower or view counts unless they are real and dated.
+
 ## Publish an article
 Add to `articles` in `content/journal.mjs` with `published: true` (renderer stub as for labs).
 
@@ -62,7 +68,7 @@ Overwrite `public/documents/Youssef_Mustafa_CV.pdf` with the new **current** CV 
 and update `profile.cv.updated` in `content/profile.mjs`.
 
 ## Change contact links
-`content/profile.mjs` → `links`. The contact form's EmailJS IDs are in `public/js/site.js`.
+`content/profile.mjs` → `links` (email, GitHub, LinkedIn, YouTube, Instagram). The contact form's EmailJS IDs are in `public/js/site.js`.
 
 ## Redeploy
 Push to `main` (Vercel auto-deploys) or run `vercel --prod` from the repo root. See

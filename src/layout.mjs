@@ -20,7 +20,7 @@ const personLd = () => ({
   address: { '@type': 'PostalAddress', addressLocality: 'Cairo', addressCountry: 'EG' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Modern University for Technology and Information (MTI)' },
   knowsAbout: ['Cloud infrastructure', 'AWS', 'Terraform', 'Kubernetes', 'Linux', 'Networking', 'Telecommunications', 'Cybersecurity'],
-  sameAs: [profile.links.github, profile.links.linkedin],
+  sameAs: [profile.links.github, profile.links.linkedin, profile.links.youtube, profile.links.instagram],
 });
 
 export function layout({ path, title, description, body, ld = [], bodyClass = '', ogImage = '/images/social/og-default.jpg' }) {
@@ -76,6 +76,8 @@ ${body}
       <li><a href="mailto:${profile.links.email}">Email</a></li>
       <li><a href="${profile.links.github}" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
       <li><a href="${profile.links.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a href="${profile.links.youtube}" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a href="${profile.links.instagram}" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>
       <li><a href="${profile.cv.href}" download>CV (PDF)</a></li>
     </ul>
     <p class="site-footer__meta">© ${new Date().getFullYear()} ${esc(profile.fullName)} · Cairo, Egypt · Built with AI assistance and reviewed by hand. Planned work is labelled as planned.</p>
