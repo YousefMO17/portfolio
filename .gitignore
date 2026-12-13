@@ -1,0 +1,13 @@
+# Build output
+dist/
+node_modules/
+# Secrets and local config
+.env
+.env.*
+!.env.example
+.vercel/
+# Private source materials must never be committed
+data/
+private/
+*.pcap
+.DS_Store
