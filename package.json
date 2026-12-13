@@ -1,0 +1,14 @@
+{
+  "name": "youssef-portfolio",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Youssef Mustafa — engineering portfolio (static site, zero runtime dependencies)",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "dev": "node src/build.mjs && node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "check": "node src/build.mjs && node scripts/check.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
