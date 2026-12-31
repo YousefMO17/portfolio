@@ -1,0 +1,42 @@
+// PulseLink — planned. No repository or code exists yet, so this file must not contain results,
+// screenshots or repository links until there is something to show.
+export default {
+  id: 'PULSELINK', slug: 'pulselink', tier: 'flagship', order: 2, featured: true, published: true,
+  title: 'PulseLink', subtitle: 'Real-time messaging and calls, studied from the network up',
+  category: 'Real-Time Communication & Networking', tags: ['Networking', 'Distributed Systems'],
+  status: 'planned', evidence: 'concept', date: '2027', role: 'Solo project (planned)',
+  tech: ['Linux', 'Docker', 'WebSocket', 'WebRTC', 'Redis', 'RabbitMQ', 'Python'],
+  art: 'pulselink',
+  summary: 'A planned real-time communication system: persistent connections, message delivery between many clients, and the basics of peer-to-peer media. The point is to understand what happens to a message when a connection drops, a server restarts or many clients arrive at once.',
+  problem: 'Request and response is easy to reason about. Long-lived connections are not: they hold state, they break silently, and two users can be connected to two different servers. PulseLink is where I plan to work through those problems one at a time.',
+  objectives: [
+    'Keep and recover thousands of long-lived WebSocket connections.',
+    'Deliver a message across servers, in order, and know when it was not delivered.',
+    'Set up a WebRTC call and explain each step: signaling, STUN and TURN.',
+    'Measure latency and reconnection time under injected network faults.',
+  ],
+  architecture: 'Clients keep a WebSocket open to a gateway. Gateways share presence through Redis and hand messages to RabbitMQ, so two users on different gateways can still talk. For calls, the gateway carries only the signaling, and media flows between the peers or through a TURN relay.',
+  diagram: {
+    mode: 'proposed', caption: 'Proposed design for PulseLink. Nothing here is built yet',
+    nodes: [
+      { id: 'a', label: 'Client A', sub: 'browser', x: 95, y: 110, detail: 'Would keep one WebSocket open and reconnect with backoff.' },
+      { id: 'c', label: 'Client B', sub: 'browser', x: 95, y: 350, detail: 'Could be connected to a different gateway from Client A.' },
+      { id: 'g1', label: 'Gateway 1', sub: 'WebSocket · Python', x: 350, y: 110, detail: 'Would hold connections, authenticate clients and forward messages.' },
+      { id: 'g2', label: 'Gateway 2', sub: 'WebSocket · Python', x: 350, y: 350, detail: 'A second instance, to prove that the design does not depend on one server.' },
+      { id: 'r', label: 'Redis', sub: 'presence · sessions', x: 620, y: 110, detail: 'Would answer the question “which gateway is this user on?”.' },
+      { id: 'q', label: 'RabbitMQ', sub: 'message routing', x: 620, y: 350, detail: 'Would carry messages between gateways and hold them while a consumer is away.' },
+      { id: 'm', label: 'Monitoring', sub: 'InfraMind layer', x: 880, y: 230, detail: 'Would track open connections, delivery latency and queue depth.' },
+      { id: 't', label: 'WebRTC media', sub: 'peer · TURN relay', x: 95, y: 230, detail: 'Media would flow directly between the peers, or through a TURN relay when a direct path is blocked.' },
+    ],
+    edges: [['a', 'g1', 'WebSocket'], ['c', 'g2', 'WebSocket'], ['a', 't'], ['c', 't'], ['g1', 'r'], ['g2', 'r'], ['g1', 'q'], ['g2', 'q'], ['r', 'm'], ['q', 'm']],
+  },
+  milestones: [
+    { label: 'One gateway, two clients, reconnection with backoff', state: 'planned' },
+    { label: 'Two gateways sharing presence through Redis', state: 'planned' },
+    { label: 'Delivery guarantees through RabbitMQ', state: 'planned' },
+    { label: 'WebRTC signaling and a first call', state: 'planned' },
+    { label: 'Fault injection: latency, loss and killed gateways', state: 'planned' },
+  ],
+  doneWhen: 'A public repository, a recorded test where a gateway is killed during a conversation, and measured delivery latency with the test conditions written down.',
+  inframind: { now: '', next: 'Open connections, delivery latency, queue depth and reconnection rate.' },
+};

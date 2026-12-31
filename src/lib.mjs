@@ -48,7 +48,7 @@ export function link(href, label, cls = '') {
 }
 
 export const statusLabel = {
-  completed: 'Completed', 'in-progress': 'In progress', planned: 'Planned', concept: 'Concept', archived: 'Archive',
-  verified: 'Verified', 'requires-verification': 'Requires verification', done: 'Done',
+  planned: 'Planned', learning: 'Learning', 'in-development': 'In development', prototype: 'Prototype', tested: 'Tested',
+  completed: 'Completed', archived: 'Archive',
 };
 export const badge = (status) => `<span class="badge badge--${attr(status)}">${esc(statusLabel[status] || status)}</span>`;

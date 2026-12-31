@@ -2,9 +2,10 @@
 
 ## Who this is for
 Youssef Mustafa (Youssef Mustafa Sayed Ibrahim), final-year Electrical & Communications Engineering
-student at MTI, Cairo, graduating July 2027. Identity: **Cybersecurity & Cloud Engineering** — primary
-direction cybersecurity, complementary cloud/infrastructure, foundation in networks and telecom.
-Not a frontend, backend, full-stack or dedicated DevOps engineer. Never present him as senior.
+student at MTI, Cairo, graduating July 2027. Primary identity: **Electrical and Communications Engineering
+student**. Interests: cybersecurity (main direction), cloud, DevOps, platform engineering, telecom, networks, Linux,
+systems integration, distributed systems, automation. Creator of **3AL SERVER** (على السيرفر).
+Never present him as a frontend, backend or full-stack developer, or as senior, certified or experienced without evidence.
 
 ## Facts and verification (most important)
 - The current CV (`public/documents/Youssef_Mustafa_CV.pdf`) is the source of truth.
@@ -19,22 +20,27 @@ Not a frontend, backend, full-stack or dedicated DevOps engineer. Never present 
 - Photos of other people need consent before production; do not name NASA teammates without approval.
 
 ## Structure
-Content: `content/*.mjs`. Templates: `src/`. Static: `public/`. Output: `dist/` (git-ignored).
-Contact backend: `api/contact.js` (Vercel function, Resend; EmailJS fallback). Tests: `npm test`.
-Design (v4, owner-approved): dark-first midnight navy, blue/cyan/indigo accents, Geist + JetBrains Mono,
-bento grid, spotlight cards, technical grid, inspired by adrianhajdin/portfolio (no licence there, so
-no code copied). No neon overload, no matrix effects, no fake stats, no percentages for skills.
-The Engineering Journey is private: do not publish the roadmap, sessions, labs or crash-course lists.
-Harris SIEM and 5G Core Health Monitor stay hidden (owner's decision).
-3al Server reels: posters and 5 s silent previews only; reel animations are never project evidence.
+Content: `content/*.mjs`, larger projects in `content/projects/`, saved public data in `content/synced/` (written only by
+the sync). Templates: `src/`. Static: `public/`. Output: `dist/` (git-ignored).
+Contact backend: `api/contact.js` (Vercel function, Resend; EmailJS fallback).
+Design (v5): dark navy and graphite, cyan accent; emerald = finished, amber = building, violet dashed = planned. No neon
+overload, no matrix effects, no fake terminals or stats, no percentages for skills.
+
+## Content decisions by the owner
+- Flagship projects, in order: Vaultora, PulseLink, NexaTel, StratoCore. ATHAR (Jaafar R01, Sfaroot R02) runs in parallel.
+- InfraMind is a shared capability, never a fifth project. Say what exists and what is design.
+- NexaTel is a simulated lab, never a real operator network. ATHAR is simulation until hardware evidence exists.
+- The 2027 roadmap is public. The old Engineering Journey (sessions, labs, crash-course lists) stays private.
+- Harris SIEM and 5G Core Health Monitor stay hidden.
+- The repository is public: never write unpublished episode titles in it, not even as drafts.
+- Reel animations are never project evidence. No view or subscriber numbers.
 
 ## Commands
-- Build: `node src/build.mjs`
-- Check (links, alt text, leaks): `node scripts/check.mjs`
-- Contact function tests: `npm test`
-- Serve: `node scripts/serve.mjs` → http://localhost:4321
-- Images: `scripts/process-images.sh /path/to/private/data`
-- Social card: `node scripts/make-social.mjs` (needs Playwright)
+- `npm run dev`: build and serve at http://localhost:4321
+- `npm run portfolio:sync`: refresh public YouTube and GitHub data. Never publishes
+- `npm run portfolio:validate`: content rules, build, links, leaks and tests. Must pass before a commit
+- `/portfolio-update <what changed>`: the full update workflow
+- `scripts/process-images.sh`, `scripts/import-project-media.sh`, `npm run social`: images and social card
 
 ## Security
 No third-party scripts; keep the CSP in `vercel.json` strict (don't loosen it for an effect).
@@ -43,4 +49,4 @@ No secrets in the repo. No analytics. Strip image metadata. No paid services wit
 ## Deployment
 Work on a branch and open a pull request; Vercel builds a preview. **Never deploy to production or
 merge to `main` without the owner's explicit approval.** See `docs/DEPLOYMENT_GUIDE.md` and
-`docs/ROLLBACK_GUIDE.md`. Update guide: `docs/PORTFOLIO_UPDATE_GUIDE.md`.
+`docs/ROLLBACK_GUIDE.md`. Update guide: `docs/PORTFOLIO_UPDATE_GUIDE.md`. Content guide: `docs/PORTFOLIO_CONTENT_GUIDE.md`.

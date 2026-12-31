@@ -53,9 +53,14 @@ webp "$I/1782923488879.jpeg" "$OUT/competitions/ieee/menawar-prototype-hardware"
 webp "$I/1785001377769.jpeg" "$OUT/competitions/ieee/award-team-photo"
 
 # DEPI Intelligent Traffic Management Dashboard (screenshots from the previous site)
-for f in dashboard grafana actions docker architecture; do
-  webp "$LEGACY/depi-$f.jpeg" "$OUT/projects/traffic-$f"
-done
+# The old file names did not match their content. Browser bars are cropped because one shows a server address.
+webp "$LEGACY/depi-docker.jpeg" "$OUT/projects/traffic-docker"
+webp "$LEGACY/depi-architecture.jpeg" "$OUT/projects/traffic-architecture"
+webp "$LEGACY/depi-actions.jpeg" "$OUT/projects/traffic-pods"
+T="$(mktemp -d)"
+convert "$LEGACY/depi-grafana.jpeg" -gravity north -chop 0x5.4% "$T/app.png" && webp "$T/app.png" "$OUT/projects/traffic-app"
+convert "$LEGACY/depi-dashboard.jpeg" -gravity north -chop 0x6% "$T/pipeline.png" && webp "$T/pipeline.png" "$OUT/projects/traffic-pipeline"
+rm -rf "$T"
 
 # Credentials (photographed / scanned certificates)
 C="$DATA/certificates"

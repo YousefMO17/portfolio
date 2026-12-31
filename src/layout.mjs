@@ -3,11 +3,12 @@ import { profile } from '../content/profile.mjs';
 import { lightboxShell } from './components.mjs';
 
 export const nav = [
-  { href: '/projects/', label: 'Work' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/roadmap/', label: 'Roadmap' },
+  { href: '/creator/', label: '3AL SERVER' },
   { href: '/about/', label: 'About' },
   { href: '/achievements/', label: 'Achievements' },
-  { href: '/credentials/', label: 'Credentials' },
-  { href: '/creator/', label: '3al Server' },
+  { href: '/credentials/', label: 'Certificates' },
   { href: '/contact/', label: 'Contact' },
 ];
 
@@ -26,7 +27,7 @@ const personLd = () => ({
 const ext = (href, label) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}<span class="sr-only"> (opens in a new tab)</span></a>`;
 
 export function layout({ path, title, description, body, ld = [], bodyClass = '', ogImage = '/images/social/og-default.jpg' }) {
-  const fullTitle = path === '/' ? `${profile.name} — ${profile.headline}` : `${title} · ${profile.name}`;
+  const fullTitle = path === '/' ? `${profile.name} | ${profile.specialization}` : `${title} · ${profile.name}`;
   const canonical = profile.siteUrl + path;
   const navHtml = nav.map((n) => `<li><a href="${n.href}"${path.startsWith(n.href) ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`).join('');
   const jsonld = [path === '/' ? personLd() : null, ...ld].filter(Boolean)
@@ -40,7 +41,7 @@ export function layout({ path, title, description, body, ld = [], bodyClass = ''
 <meta name="description" content="${attr(description)}">
 <link rel="canonical" href="${canonical}">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#030616">
+<meta name="theme-color" content="#070a14">
 <meta property="og:type" content="${path.startsWith('/projects/') && path !== '/projects/' ? 'article' : 'website'}">
 <meta property="og:site_name" content="${attr(profile.name)}">
 <meta property="og:title" content="${attr(fullTitle)}">
@@ -61,7 +62,7 @@ ${jsonld}
 <div class="progress" data-progress aria-hidden="true"></div>
 <header class="site-header" data-header>
   <div class="navpill">
-    <a class="brand" href="/" aria-label="${attr(profile.name)} — home"><span class="brand__mark" aria-hidden="true">YM</span><span class="brand__name">Youssef Mustafa</span></a>
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">YM</span><span class="brand__name">Youssef Mustafa</span><span class="sr-only"> home</span></a>
     <nav aria-label="Main">
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" data-nav-toggle><span class="sr-only">Menu</span><i></i><i></i></button>
       <ul id="nav-list" class="nav-list" data-nav-list>${navHtml}</ul>
@@ -75,8 +76,8 @@ ${body}
 <footer class="site-footer">
   <div class="site-footer__glow" aria-hidden="true"></div>
   <div class="site-footer__inner">
-    <p class="kicker">Open to graduate roles from mid-2027</p>
-    <p class="site-footer__cta">Ready to build <span class="grad">secure, observable</span> systems together?</p>
+    <p class="kicker">Open to internships now and graduate roles from mid-2027</p>
+    <p class="site-footer__cta">Let’s build something <span class="grad">that stays up.</span></p>
     <div class="cta-row cta-row--center">
       <a class="btn btn--primary" href="/contact/">Get in touch</a>
       <a class="btn" href="${profile.cv.href}" download>Download CV <span class="btn__meta">PDF</span></a>

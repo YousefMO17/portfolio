@@ -1,0 +1,12 @@
+{
+  "verifiedAt": "2026-12-31",
+  "source": "repository list and clones, first import",
+  "repos": {
+    "vaultora-cloud-storage": { "url": "https://github.com/YousefMO17/vaultora-cloud-storage", "language": "Python", "description": "", "pushedAt": "2026-12-31" },
+    "ATHAR": { "url": "https://github.com/YousefMO17/ATHAR", "language": "Python", "description": "", "pushedAt": "2026-12-19" },
+    "menawar-scada": { "url": "https://github.com/YousefMO17/menawar-scada", "language": "Python", "description": "", "pushedAt": "2026-12-13" },
+    "Security-News-LinkedIn": { "url": "https://github.com/YousefMO17/Security-News-LinkedIn", "language": "Markdown", "description": "", "pushedAt": "2026-12-21" },
+    "Cloud_DevOps_Learning": { "url": "https://github.com/YousefMO17/Cloud_DevOps_Learning", "language": "Python", "description": "", "pushedAt": "2026-12-13" },
+    "5G-Honeypot-Tarpit": { "url": "https://github.com/YousefMO17/5G-Honeypot-Tarpit", "language": "Python", "description": "", "pushedAt": "2026-12-13" }
+  }
+}

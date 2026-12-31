@@ -34,14 +34,6 @@
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  // Headline word split
-  $$('[data-split]').forEach((el) => {
-    const words = el.textContent.trim().split(/\s+/);
-    const full = el.textContent.trim().replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-    el.innerHTML = `<span class="sr-only">${full}</span>` + words.map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${w.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span></span>`).join(' ');
-    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-split')));
-  });
-
   // Scroll reveal with stagger among siblings
   const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-revealed'); io.unobserve(en.target); } });
@@ -68,13 +60,12 @@
   const syncMotion = () => $$('svg').forEach((s) => { if (reduce.matches && s.pauseAnimations) s.pauseAnimations(); else if (s.unpauseAnimations) s.unpauseAnimations(); });
   syncMotion(); reduce.addEventListener?.('change', syncMotion);
 
-  // Hero headline: words fade in from blur (text-generate effect)
-  $$('[data-generate]').forEach((el) => {
-    const text = el.textContent.trim();
-    const e = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-    el.innerHTML = `<span class="sr-only">${e(text)}</span>` + text.split(/\s+/).map((w, i) => `<span class="gw" aria-hidden="true" style="--i:${i}">${e(w)}</span>`).join(' ');
-    requestAnimationFrame(() => el.classList.add('is-generated'));
-  });
+  // Hero map: light the line that belongs to the focused or hovered area
+  $$('[data-hero-map]').forEach((m) => $$('[data-hm-node]', m).forEach((n) => {
+    const line = $(`[data-hm="${n.dataset.hmNode}"]`, m);
+    ['pointerenter', 'focus'].forEach((e) => n.addEventListener(e, () => line.classList.add('is-lit')));
+    ['pointerleave', 'blur'].forEach((e) => n.addEventListener(e, () => line.classList.remove('is-lit')));
+  }));
 
   // Spotlight cards follow the pointer
   if (finePointer) {
@@ -131,7 +122,7 @@
     reelBtns.forEach((b) => b.addEventListener('click', () => {
       stopPreview(); opener = b;
       rv.src = b.dataset.preview; rv.setAttribute('aria-label', `Silent preview: ${b.dataset.title}`);
-      rt.innerHTML = `<p class="kicker">5-second silent preview</p><h2>${safe(b.dataset.title)}</h2><p>${safe(b.dataset.summary)}</p><p class="note">The full episode, with Arabic voice-over, is on the channel.</p><div class="cta-row"><a class="btn btn--primary" href="https://www.instagram.com/3al_server/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a><a class="btn" href="https://www.youtube.com/@3alserver" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (opens in a new tab)</span></a></div>`;
+      rt.innerHTML = `<p class="kicker">5-second silent preview</p><h2>${safe(b.dataset.title)}</h2><p>${safe(b.dataset.summary)}</p>${b.dataset.watch ? `<div class="cta-row"><a class="btn btn--primary" href="${safe(b.dataset.watch)}" target="_blank" rel="noopener noreferrer">Watch the full video<span class="sr-only"> (opens in a new tab)</span></a></div>` : '<p class="note">Preview only. This one is not on the YouTube channel yet.</p>'}`;
       rb.showModal();
       if (!reduce.matches) rv.play().catch(() => {});
     }));
@@ -141,11 +132,18 @@
   }
   const rf = $('[data-reel-filter]');
   if (rf) {
-    const btns = $$('[data-topic-filter]', rf);
-    btns.forEach((b) => b.addEventListener('click', () => {
-      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      $$('[data-reel]', rf).forEach((r) => { r.hidden = b.dataset.topicFilter !== 'all' && r.dataset.topic !== b.dataset.topicFilter; if (!r.hidden) r.classList.add('is-revealed'); });
-    }));
+    const st = { topic: 'all', series: 'all' }, box = $('[data-reel-search]', rf), none = $('[data-reel-empty]', rf);
+    const apply = () => {
+      const q = (box?.value || '').trim().toLowerCase(); let n = 0;
+      $$('[data-reel]', rf).forEach((r) => {
+        r.hidden = (st.topic !== 'all' && r.dataset.topic !== st.topic) || (st.series !== 'all' && r.dataset.series !== st.series) || (q && !r.dataset.title.includes(q));
+        if (!r.hidden) { n++; r.classList.add('is-revealed'); }
+      });
+      none.hidden = n > 0;
+    };
+    const wire = (kind) => { const btns = $$(`[data-${kind}-filter]`, rf); btns.forEach((b) => b.addEventListener('click', () => { st[kind] = b.dataset[`${kind}Filter`]; btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); apply(); })); };
+    wire('topic'); wire('series'); box?.addEventListener('input', apply);
+    $$('[data-series-link]').forEach((a) => a.addEventListener('click', () => { $('[data-topic-filter="all"]', rf)?.click(); $(`[data-series-filter="${a.dataset.seriesLink}"]`, rf)?.click(); }));
   }
 
   // Architecture diagrams
@@ -250,8 +248,9 @@
     const btns = $$('[data-skill-filter]', wrap);
     btns.forEach((b) => b.addEventListener('click', () => {
       pressGroup(btns, b);
-      const lvl = b.dataset.skillFilter;
-      $$('.skill', wrap).forEach((s) => s.classList.toggle('is-dim', lvl !== 'all' && s.dataset.level !== lvl));
+      const stage = b.dataset.skillFilter;
+      $$('.sk', wrap).forEach((s) => { s.hidden = stage !== 'all' && s.dataset.stage !== stage; });
+      $$('.skills__group', wrap).forEach((g) => { g.hidden = !$('.sk:not([hidden])', g); });
     }));
   });
 
