@@ -43,7 +43,7 @@ export function diagram(d, id) {
       ${label ? `<text class="dg-elabel" x="${lx}" y="${ly}" text-anchor="middle">${esc(label)}</text>` : ''}
     </g>`;
   }).join('');
-  const nodes = d.nodes.map((n) => `<g class="dg-node${n.state ? ' dg-node--' + n.state : ''}" tabindex="0" role="button" data-node="${n.id}" aria-label="${attr(`${n.label}: ${n.detail}`)}" transform="translate(${n.x - NW / 2},${n.y - NH / 2})">
+  const nodes = d.nodes.map((n) => `<g class="dg-node${n.state ? ' dg-node--' + n.state : ''}" tabindex="0" role="button" data-node="${n.id}" aria-label="${attr(`${n.label} ${n.sub || ''}. ${n.detail}`)}" transform="translate(${n.x - NW / 2},${n.y - NH / 2})">
       <rect width="${NW}" height="${NH}" rx="6" />
       <text class="dg-label" x="14" y="25">${esc(n.label)}</text>
       <text class="dg-sub" x="14" y="44">${esc(n.sub || '')}</text>
@@ -98,7 +98,7 @@ const scenes = {
   // Object storage nodes around the API; blocks of a file travel in from the left.
   vaultora() {
     const o = [520, 205];
-    const parts = [0, 1, 2, 3, 4].map((i) => box(-20 + i * 0, 330 - i * 52 + 0, 0, 34, 34, 30, i < 3 ? 'is-on' : 'is-ghost', [500, 170])).join('');
+    const parts = [0, 1, 2, 3, 4].map((i) => box(-20 + i * 0, 330 - i * 52 + 0, 0, 34, 34, 30, i < 3 ? 'is-on' : 'is-ghost', [600, 170])).join('');
     return floor(5, 60, o) + wire([P(-60, 60, 0, ...o), P(150, 60, 0, ...o)], 'is-flow') + wire([P(60, -120, 0, ...o), P(60, 140, 0, ...o)], 'is-flow')
       + rack(20, -190, 4, o) + rack(150, -60, 3, o) + rack(20, 20, 2, o, 'is-on') + rack(170, 130, 4, o) + `<g transform="translate(-60 0)">${parts}</g>`;
   },
@@ -156,7 +156,7 @@ export function art(kind, seed, label, concept = false) {
     body = `<g class="a-line"><path d="M250 130 L500 60 L750 130 L750 360 L500 430 L250 360 Z"/><path d="M500 60 L500 290 M250 130 L500 200 L750 130 M500 200 L500 430"/></g>
       <circle cx="500" cy="245" r="70" class="a-ring"/><circle cx="500" cy="245" r="120" class="a-ring" style="opacity:.5"/><circle cx="500" cy="245" r="6" class="a-dot"/>`;
   } else if (scenes[kind]) {
-    body = scenes[kind]();
+    body = kind === 'stratocore' ? `<g transform="translate(110 62) scale(.78)">${scenes[kind]()}</g>` : kind === 'vaultora' ? `<g transform="translate(70 52) scale(.86)">${scenes[kind]()}</g>` : scenes[kind]();
   } else {
     for (let x = 0; x < 12; x++) for (let y = 0; y < 6; y++) {
       const v = r();
@@ -174,8 +174,8 @@ export function art(kind, seed, label, concept = false) {
 const heroNodes = [
   { id: 'cloud', label: 'Cloud', sub: 'AWS · Terraform', x: 14, y: 13, href: '/projects/secure-cloud-native-devsecops-platform/', ico: 'M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.5A3.3 3.3 0 0 0 7 18z' },
   { id: 'cont', label: 'Containers', sub: 'Docker · Kubernetes', x: 86, y: 13, href: '/projects/intelligent-traffic-management-dashboard/', ico: 'M12 3 4 7.5v9L12 21l8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9' },
-  { id: 'sec', label: 'Security', sub: 'scanning · deception', x: 12, y: 50, href: '/projects/5g-signaling-trap/', ico: 'M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z' },
-  { id: 'net', label: 'Networks', sub: 'packets · telecom', x: 88, y: 50, href: '/projects/menawar/', ico: 'M12 20v-6M8 20v-3M16 20V10M4 20v-1M20 20V6' },
+  { id: 'sec', label: 'Security', sub: 'scans, traps', x: 12, y: 50, href: '/projects/5g-signaling-trap/', ico: 'M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z' },
+  { id: 'net', label: 'Networks', sub: 'telecom, IoT', x: 88, y: 50, href: '/projects/menawar/', ico: 'M12 20v-6M8 20v-3M16 20V10M4 20v-1M20 20V6' },
   { id: 'store', label: 'Storage', sub: 'Vaultora', x: 14, y: 87, href: '/projects/vaultora/', building: true, ico: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3' },
   { id: 'robot', label: 'Robotics', sub: 'ATHAR', x: 86, y: 87, href: '/projects/athar/', building: true, ico: 'M5 9h14v7H5zM8 16v3M16 16v3M12 9V5M9 12h.01M15 12h.01' },
 ];

@@ -41,7 +41,7 @@ export function layout({ path, title, description, body, ld = [], bodyClass = ''
 <meta name="description" content="${attr(description)}">
 <link rel="canonical" href="${canonical}">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#030616">
+<meta name="theme-color" content="#070a14">
 <meta property="og:type" content="${path.startsWith('/projects/') && path !== '/projects/' ? 'article' : 'website'}">
 <meta property="og:site_name" content="${attr(profile.name)}">
 <meta property="og:title" content="${attr(fullTitle)}">
@@ -62,7 +62,7 @@ ${jsonld}
 <div class="progress" data-progress aria-hidden="true"></div>
 <header class="site-header" data-header>
   <div class="navpill">
-    <a class="brand" href="/" aria-label="${attr(profile.name)} — home"><span class="brand__mark" aria-hidden="true">YM</span><span class="brand__name">Youssef Mustafa</span></a>
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">YM</span><span class="brand__name">Youssef Mustafa</span><span class="sr-only"> home</span></a>
     <nav aria-label="Main">
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" data-nav-toggle><span class="sr-only">Menu</span><i></i><i></i></button>
       <ul id="nav-list" class="nav-list" data-nav-list>${navHtml}</ul>

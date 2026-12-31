@@ -63,7 +63,7 @@ const head = (kicker, title, lead = '', id = '') => `<header class="shead" data-
 const pageHero = (kicker, title, lead) => `<section class="page-hero">
   <div class="spot spot--a" aria-hidden="true"></div><div class="gridbg" aria-hidden="true"></div>
   <p class="kicker">${esc(kicker)}</p>
-  <h1 class="h1" data-split>${esc(title)}</h1>
+  <h1 class="h1">${esc(title)}</h1>
   ${lead ? `<p class="lead">${lead}</p>` : ''}
 </section>`;
 
@@ -84,7 +84,7 @@ function projectCard(p, variant = '') {
     <a class="pcard__link" href="/projects/${p.slug}/" aria-label="${attr(`${p.title}: ${p.subtitle}`)}"></a>
     <div class="pcard__media">${cover(p, sizes)}</div>
     <div class="pcard__body">
-      <p class="pcard__meta"><span class="mono">${esc(p.id)}</span><span>${esc(p.category)}</span><span>${esc(p.date || '')}</span></p>
+      <p class="pcard__meta"><span>${esc(p.category)}</span><span>${esc(p.date || '')}</span></p>
       <h3>${esc(p.title)}</h3>
       <p class="pcard__sub">${esc(p.subtitle)}</p>
       <ul class="pcard__tech">${p.tech.slice(0, 5).map((t) => `<li>${esc(t)}</li>`).join('')}${p.tech.length > 5 ? `<li><span class="sr-only">and </span>+${p.tech.length - 5}<span class="sr-only"> more</span></li>` : ''}</ul>
@@ -134,13 +134,13 @@ function gallery(a, limit) {
 function reelCard(r) {
   const watch = r.youtube || r.instagram;
   const poster = r.poster || r.thumb;
-  const media = `<img src="${poster}" width="540" height="960" alt="${attr(`Frame from the 3AL SERVER video ${r.title}`)}" loading="lazy" decoding="async">
+  const media = `<img src="${poster}" width="540" height="960" alt="" loading="lazy" decoding="async">
       ${r.preview ? `<video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="${r.preview}"></video>` : ''}
       <span class="reel__play" aria-hidden="true">${icon('play')}</span>
       ${r.duration ? `<span class="reel__dur mono">${esc(r.duration)}</span>` : ''}${r.episode ? `<span class="reel__ep mono">EP ${String(r.episode).padStart(2, '0')}</span>` : ''}`;
   const open = r.preview
-    ? `<button type="button" class="reel__btn" data-reel-open data-preview="${r.preview}" data-title="${attr(r.title)}" data-title-ar="${attr(r.titleAr)}" data-summary="${attr(r.summary)}"${watch ? ` data-watch="${attr(watch)}"` : ''} aria-label="${attr(`Play a 5-second silent preview: ${r.title}`)}">${media}</button>`
-    : `<a class="reel__btn" href="${attr(watch)}" target="_blank" rel="noopener noreferrer" aria-label="${attr(`Watch on YouTube: ${r.title} (opens in a new tab)`)}">${media}</a>`;
+    ? `<button type="button" class="reel__btn" data-reel-open data-preview="${r.preview}" data-title="${attr(r.title)}" data-title-ar="${attr(r.titleAr)}" data-summary="${attr(r.summary)}"${watch ? ` data-watch="${attr(watch)}"` : ''}><span class="sr-only">${esc(`Play a 5-second silent preview: ${r.title}. `)}</span>${media}</button>`
+    : `<a class="reel__btn" href="${attr(watch)}" target="_blank" rel="noopener noreferrer"><span class="sr-only">${esc(`Watch on YouTube: ${r.title} (opens in a new tab). `)}</span>${media}</a>`;
   return `<article class="reel" data-reel data-topic="${r.topic}" data-series="${r.series}" data-title="${attr((r.title + ' ' + r.titleAr + ' ' + (r.related || []).join(' ')).toLowerCase())}" data-reveal>
     ${open}
     <div class="reel__body">
@@ -156,8 +156,8 @@ function reelCard(r) {
 // Horizontal card for a published long-form video. Thumbnails are local files, never hotlinked.
 function longCard(v, feature = false) {
   return `<article class="vcard${feature ? ' vcard--feature' : ''}" data-reveal data-spot>
-    <a class="vcard__media" href="${attr(v.youtube)}" target="_blank" rel="noopener noreferrer" aria-label="${attr(`Watch on YouTube: ${v.title} (opens in a new tab)`)}">
-      ${v.thumb ? `<img src="${v.thumb}" width="${v.thumbW || 480}" height="${v.thumbH || 360}" alt="${attr(`Thumbnail of ${v.title}`)}" loading="lazy" decoding="async">` : `<span class="vcard__blank">${seriesCover('film')}</span>`}
+    <a class="vcard__media" href="${attr(v.youtube)}" target="_blank" rel="noopener noreferrer"><span class="sr-only">${esc(`Watch on YouTube: ${v.title} (opens in a new tab). `)}</span>
+      ${v.thumb ? `<img src="${v.thumb}" width="${v.thumbW || 480}" height="${v.thumbH || 360}" alt="" loading="lazy" decoding="async">` : `<span class="vcard__blank">${seriesCover('film')}</span>`}
       <span class="reel__play" aria-hidden="true">${icon('play')}</span>${v.duration ? `<span class="reel__dur mono">${esc(v.duration)}</span>` : ''}
     </a>
     <div class="vcard__body">
@@ -264,7 +264,7 @@ function home() {
 </section>
 
 <section class="section" aria-labelledby="flag-title">
-  ${head('Infrastructure projects', 'Four systems, <span class="grad">built in order</span>', 'One is in development and has test evidence. Three are planned, and marked that way until there is something to prove.', 'flag-title')}
+  ${head('Infrastructure projects', 'Four systems, built in order', 'One is in development and has test evidence. Three are planned, and marked that way until there is something to prove.', 'flag-title')}
   <div class="flag">${flagship.map(flagCard).join('')}</div>
   ${infraStrip()}
 </section>
@@ -285,13 +285,13 @@ function home() {
 </section>
 
 <section class="section" aria-labelledby="work-title">
-  ${head('Completed work', 'Finished <span class="grad">and documented</span>', 'Each case study says what I did and what my teammates owned.', 'work-title')}
+  ${head('Completed work', 'Finished and documented', 'Each case study says what I did and what my teammates owned.', 'work-title')}
   <div class="pgrid pgrid--2">${team.map((p) => projectCard(p)).join('')}</div>
   <p class="more" data-reveal><a class="btn btn--ghost" href="/projects/">All ${pub.length} projects, with filters ${icon('arrow')}</a></p>
 </section>
 
 <section class="section" aria-labelledby="focus-title">
-  ${head('Focus', 'Security, on infrastructure <span class="grad">I understand</span>', '', 'focus-title')}
+  ${head('Focus', 'Security, on infrastructure I understand', '', 'focus-title')}
   <div class="bento bento--focus">
     ${profile.focus.map((f, i) => `<article class="bento__cell" data-reveal data-spot><span class="focus__ico">${icon(['shield', 'cloud', 'signal'][i])}</span><h3>${esc(f.title)}</h3><p>${esc(f.body)}</p></article>`).join('')}
   </div>
@@ -300,13 +300,13 @@ function home() {
 </section>
 
 <section class="section" aria-labelledby="rm-title">
-  ${head('Roadmap 2027', 'Where this <span class="grad">is going</span>', 'My intended path from January to August 2027. Dates are estimates; statuses change only with evidence.', 'rm-title')}
+  ${head('Roadmap 2027', 'Where this is going', 'My intended path from January to August 2027. Dates are estimates; statuses change only with evidence.', 'rm-title')}
   <ol class="path" data-reveal>${roadmap.tracks[0].items.map((i) => `<li class="path__i path__i--${i.status}"><a href="${i.href}"><strong>${esc(i.title)}</strong>${badge(i.status)}<span>${esc(i.detail)}</span></a></li>`).join('')}</ol>
   <p class="more"><a class="btn btn--ghost" href="/roadmap/">View the engineering roadmap ${icon('arrow')}</a></p>
 </section>
 
 <section class="section" aria-labelledby="ach-title">
-  ${head('Recognition', 'Competitions <span class="grad">and certificates</span>', '', 'ach-title')}
+  ${head('Recognition', 'Competitions and certificates', '', 'ach-title')}
   <div class="ach-teasers">
     <a class="ach-teaser" href="/achievements/#ieee" data-reveal>
       <div class="mosaic mosaic--one">${img(ieee.gallery[0].src, { widths: [640, 1280], alt: ieee.gallery[0].alt, sizes: '(min-width: 900px) 50vw, 100vw' })}</div>
@@ -436,9 +436,9 @@ function roadmapPage() {
   const M = roadmap.months;
   const range = ([a, b]) => (a === b ? M[a - 1] : `${M[a - 1]} to ${M[b - 1]}`);
   const row = (i) => `<li class="rm__row rm__row--${i.status}">
-      <div class="rm__name">${i.href ? `<a href="${i.href}">${esc(i.title)}</a>` : `<strong>${esc(i.title)}</strong>`}${badge(i.status)}</div>
-      <div class="rm__track"><span class="rm__bar" style="--a:${i.window[0]};--b:${i.window[1] + 1}"><span class="rm__when mono">${range(i.window)}</span></span></div>
-      <p class="rm__detail">${esc(i.detail)}${i.base ? ` <span class="rm__base">Starting point: ${esc(i.base)}.</span>` : ''}</p>
+      <div class="rm__name">${i.href ? `<a href="${i.href}">${esc(i.title)}</a>` : `<strong>${esc(i.title)}</strong>`}${badge(i.status)}<span class="rm__when rm__when--m mono">${range(i.window)}</span></div>
+      <div class="rm__track" aria-hidden="true"><span class="rm__bar" style="--a:${i.window[0]};--b:${i.window[1] + 1}"><span class="rm__when mono">${range(i.window)}</span></span></div>
+      <p class="rm__detail"><span class="sr-only">Planned window: ${range(i.window)}. </span>${esc(i.detail)}${i.base ? ` <span class="rm__base">Starting point: ${esc(i.base)}.</span>` : ''}</p>
     </li>`;
   const body = `
 ${pageHero('Roadmap 2027', 'Engineering roadmap', `What I intend to build and learn from ${esc(roadmap.period)}. This is a plan, not a list of achievements.`)}
@@ -488,7 +488,7 @@ function about() {
   <div class="about-hero">
     <div>
       <p class="kicker">About</p>
-      <h1 class="h1" data-split>Engineer first, then the security.</h1>
+      <h1 class="h1">Engineer first, then the security.</h1>
       ${profile.aboutParagraphs.map((p) => `<p class="lead-s" data-reveal>${esc(p)}</p>`).join('')}
       ${ctaRow()}
     </div>
@@ -539,7 +539,6 @@ function creatorPage() {
     <figure class="creator__media">
       <video controls preload="none" playsinline poster="${creator.intro.poster}-1280.webp" aria-label="${attr(creator.intro.label)}" width="1280" height="720"><source src="${creator.intro.src}" type="video/mp4"></video>
       <figcaption>Channel intro · ${esc(creator.intro.duration)} · with sound</figcaption>
-      <div class="creator__logo">${img(creator.logo.src, { widths: creator.logo.widths, alt: creator.logo.alt, sizes: '160px' })}</div>
     </figure>
   </div>
 </section>

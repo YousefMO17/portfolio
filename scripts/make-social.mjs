@@ -11,20 +11,18 @@ try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require(
 const root = new URL('../public/', import.meta.url).pathname;
 const font = (f) => `url('file://${root}fonts/${f}')`;
 const card = `<!doctype html><html><head><style>
-@font-face{font-family:S;src:${font('instrument-serif-latin-400-normal.woff2')}}
-@font-face{font-family:SI;src:${font('instrument-serif-latin-400-italic.woff2')}}
+@font-face{font-family:G;src:${font('geist.woff2')};font-weight:100 900}
 @font-face{font-family:M;src:${font('jetbrains-mono.woff2')}}
-body{margin:0;width:1200px;height:630px;background:#0b0e13;color:#ece8df;display:grid;grid-template-columns:1fr 400px;overflow:hidden;
-background-image:radial-gradient(700px 400px at 90% 0%,rgba(108,207,191,.12),transparent 60%)}
-.t{padding:64px 0 56px 72px;display:flex;flex-direction:column}
-.m{font:500 18px M;letter-spacing:.18em}.m b{color:#6ccfbf;font-weight:500}.m i{color:#9b9a95;font-style:normal}
-h1{font:400 128px/.9 S;margin:56px 0 18px;letter-spacing:-3px}
-h2{font:400 44px SI;color:#6ccfbf;margin:0}
-p{font:500 17px/1.5 M;color:#9b9a95;margin:auto 0 0}
-img{width:400px;height:630px;object-fit:cover;object-position:50% 25%;filter:saturate(.85)}
-</style></head><body><div class="t"><div class="m">YOUSSEF <b>/</b> <i>ENGINEERING</i></div><h1>Youssef<br>Mustafa</h1><h2>Cybersecurity &amp; Cloud Engineering</h2>
-<p>Building secure, reliable and observable systems.<br>Final-year ECE student · MTI · Cairo</p></div>
-<img src="file://${root}images/profile/portrait-award-1024.webp"></body></html>`;
+body{margin:0;width:1200px;height:630px;background:#070a14;color:#eef2fb;font-family:G;position:relative;overflow:hidden;
+background-image:linear-gradient(rgba(150,172,222,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(150,172,222,.07) 1px,transparent 1px);background-size:60px 60px}
+.t{position:absolute;left:68px;top:64px;width:690px;height:502px;display:flex;flex-direction:column}
+.n{font-size:31px;font-weight:650}.r{font-size:23px;color:#b7c0d6;margin-top:6px}
+h1{font-size:84px;line-height:.99;letter-spacing:-.045em;font-weight:720;margin:52px 0 0}h1 span{color:#5ee0f4}
+.l{margin-top:auto;display:flex;gap:12px;font:500 19px M}.l b{font-weight:500;padding:11px 17px;border-radius:11px;border:1.5px solid rgba(94,224,244,.5);background:#0e1424}.l b.w{border:1.5px dashed #f5c26b}
+.p{position:absolute;right:68px;top:64px;width:364px;height:502px;border-radius:26px;overflow:hidden;border:1.5px solid rgba(94,224,244,.5);box-sizing:border-box}.p img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+</style></head><body><div class="t"><div class="n">Youssef Mustafa</div><div class="r">Electrical &amp; Communications Engineering student</div><h1>Building <span>secure, scalable</span> infrastructure.</h1>
+<div class="l"><b>Cybersecurity</b><b>Cloud</b><b>Networks</b></div></div>
+<div class="p"><img src="file://${root}images/profile/portrait-night-680.webp"></div></body></html>`;
 const icon = `<!doctype html><html><body style="margin:0"><img src="file://${root}favicon.svg" width="180" height="180"></body></html>`;
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
