@@ -1,0 +1,42 @@
+// NexaTel — planned. Lab simulation only; never describe it as a real operator network.
+export default {
+  id: 'NEXATEL', slug: 'nexatel', tier: 'flagship', order: 3, featured: true, published: true,
+  title: 'NexaTel', subtitle: 'A simulated mobile core on Kubernetes',
+  category: 'Cloud-Native Telecom Infrastructure', tags: ['Telecommunications', 'Cloud Infrastructure'],
+  status: 'planned', evidence: 'concept', date: '2027', role: 'Solo project (planned)',
+  tech: ['Linux', 'Docker', 'Kubernetes', 'Helm', 'Open5GS', 'Kafka', 'GitLab CI/CD', 'Prometheus', 'Grafana'],
+  art: 'nexatel',
+  summary: 'A planned laboratory mobile network: an open-source 5G core running as containers on Kubernetes, with simulated phones and base stations, automated deployment and full monitoring. It joins my degree in communications with the cloud infrastructure work I want to do.',
+  problem: 'Mobile networks moved from dedicated hardware to software running on clusters. Telecom courses teach the protocols, and cloud courses teach the platform. NexaTel is meant to connect the two in one lab I can break and repair.',
+  objectives: [
+    'Deploy an open-source 5G core as separate network functions on Kubernetes.',
+    'Register a simulated phone and follow its signaling step by step.',
+    'Deliver every change through GitLab CI/CD and Helm, with a tested rollback.',
+    'Watch registration success and latency like a network operations centre would.',
+  ],
+  architecture: 'Simulated phones and a simulated base station connect to an Open5GS core. Each network function would run as its own workload on Kubernetes, packaged with Helm and deployed by GitLab CI/CD. Events go to Kafka, metrics to Prometheus and dashboards to Grafana.',
+  scope: 'Everything here is a private laboratory simulation. It uses no licensed spectrum, no real subscribers and no connection to any operator’s network.',
+  diagram: {
+    mode: 'proposed', caption: 'Proposed lab design for NexaTel. Simulated components only, nothing is built yet',
+    nodes: [
+      { id: 'ue', label: 'Simulated UE', sub: 'software phone', x: 95, y: 130, detail: 'A software phone that would request registration and a data session.' },
+      { id: 'gnb', label: 'Simulated gNB', sub: 'software radio', x: 95, y: 330, detail: 'A software base station. No radio signal is transmitted.' },
+      { id: 'cp', label: 'Control plane', sub: 'AMF · SMF · AUSF', x: 350, y: 130, detail: 'Open5GS functions that would handle registration, authentication and sessions.' },
+      { id: 'up', label: 'User plane', sub: 'UPF', x: 350, y: 330, detail: 'Would forward the simulated phone’s traffic to a test network.' },
+      { id: 'k', label: 'Kubernetes', sub: 'Helm releases', x: 620, y: 230, detail: 'Would run each network function as its own workload, with health checks and rollbacks.' },
+      { id: 'ci', label: 'GitLab CI/CD', sub: 'build · deploy', x: 620, y: 400, detail: 'Would build, test and deploy every change to the lab.' },
+      { id: 'ev', label: 'Kafka', sub: 'network events', x: 620, y: 70, detail: 'Would collect registration and session events for analysis.' },
+      { id: 'm', label: 'Observability', sub: 'InfraMind layer', x: 890, y: 230, detail: 'Would show registration success rate, session count and latency.' },
+    ],
+    edges: [['ue', 'gnb'], ['gnb', 'cp', 'signaling'], ['gnb', 'up', 'user data'], ['cp', 'k'], ['up', 'k'], ['ci', 'k', 'deploys'], ['cp', 'ev'], ['k', 'm'], ['ev', 'm']],
+  },
+  milestones: [
+    { label: 'Open5GS and a simulated phone on one Linux host', state: 'planned' },
+    { label: 'Network functions as containers', state: 'planned' },
+    { label: 'Kubernetes deployment with Helm', state: 'planned' },
+    { label: 'GitLab pipeline with rollback', state: 'planned' },
+    { label: 'Dashboards and signaling analysis', state: 'planned' },
+  ],
+  doneWhen: 'A simulated phone registers on a core that was deployed by the pipeline, with a packet capture of the registration and a dashboard screenshot from the same run.',
+  inframind: { now: '', next: 'Registration success rate, session count, network function health and signaling latency.' },
+};

@@ -1,22 +1,32 @@
-// Project registry. One entry per project.
+// Project registry. The four flagship projects and ATHAR have their own file in content/projects/;
+// everything else is listed below. The field reference is in docs/PORTFOLIO_CONTENT_GUIDE.md.
 //
-// status:   'completed' | 'in-progress' | 'planned' | 'concept' | 'archived'
+// tier:     'flagship' | 'graduation' | 'team' | 'small'  — decides where a project appears
+// status:   'planned' | 'learning' | 'in-development' | 'prototype' | 'tested' | 'completed' | 'archived'
+//           Changed by hand, from evidence. Nothing advances because a date passed.
 // evidence: 'verified' (public repo, certificate or photos back it) | 'cv' (stated on the current CV)
-//           | 'team-reported' | 'requires-verification'
-// published: false keeps an entry out of the public site (use for anything still unverified).
-// diagram.mode: 'implemented' | 'planned' | 'conceptual' — always shown on the diagram.
+//           | 'concept' (planned; must have no results, screenshots or repository link) | 'requires-verification'
+// published: false keeps an entry out of the public site.
+// diagram.mode: 'implemented' | 'simulated' | 'proposed' | 'conceptual' — always printed on the diagram.
 //
-// Coordinates in diagrams use a 1000 x 460 canvas.
+// Coordinates in diagrams use a 1000 x 460 canvas. `npm run portfolio:validate` enforces these rules.
+
+import vaultora from './projects/vaultora.mjs';
+import pulselink from './projects/pulselink.mjs';
+import nexatel from './projects/nexatel.mjs';
+import stratocore from './projects/stratocore.mjs';
+import athar from './projects/athar.mjs';
 
 export const categories = [
-  'Cloud Security', 'Cloud Infrastructure', 'Cybersecurity', 'SOC & Detection', 'Digital Forensics',
-  'Identity Security', 'Telecommunications', 'IoT & Embedded Systems', 'Academic Engineering', 'AI & Machine Learning',
+  'Cloud Infrastructure', 'Cloud Security', 'Cybersecurity', 'Networking', 'Telecommunications', 'Distributed Systems',
+  'Automation', 'IoT & Embedded Systems', 'AI & Machine Learning', 'Academic Engineering',
 ];
 
 export const projects = [
+  vaultora, pulselink, nexatel, stratocore, athar,
   // ───────────────────────── Completed, verified work ─────────────────────────
   {
-    id: 'MENAWAR', slug: 'menawar', featured: true, published: true,
+    id: 'MENAWAR', tier: 'team', slug: 'menawar', featured: true, published: true,
     title: 'MENAWAR',
     subtitle: 'AI-powered dual-axis solar tracker with IoT telemetry and fault diagnosis',
     category: 'IoT & Embedded Systems', tags: ['IoT & Embedded Systems', 'AI & Machine Learning', 'Telecommunications'],
@@ -72,7 +82,7 @@ export const projects = [
     },
   },
   {
-    id: 'DEVSECOPS', slug: 'secure-cloud-native-devsecops-platform', featured: true, published: true,
+    id: 'DEVSECOPS', tier: 'team', slug: 'secure-cloud-native-devsecops-platform', featured: true, published: true,
     title: 'Secure Cloud-Native DevSecOps Platform',
     subtitle: 'End-to-end GitLab pipeline to Amazon EKS with SonarQube and Trivy security gates',
     category: 'Cloud Security', tags: ['Cloud Security', 'Cloud Infrastructure'],
@@ -117,7 +127,7 @@ export const projects = [
     },
   },
   {
-    id: 'TRAFFIC', slug: 'intelligent-traffic-management-dashboard', featured: true, published: true,
+    id: 'TRAFFIC', tier: 'team', slug: 'intelligent-traffic-management-dashboard', featured: true, published: true,
     title: 'Intelligent Traffic Management Dashboard',
     subtitle: 'DEPI DevOps capstone: a containerized IoT traffic platform on AWS',
     category: 'Cloud Infrastructure', tags: ['Cloud Infrastructure', 'Cloud Security', 'IoT & Embedded Systems'],
@@ -158,7 +168,7 @@ export const projects = [
     },
   },
   {
-    id: 'REDPLANET', slug: 'red-planet-lab', featured: true, published: true,
+    id: 'REDPLANET', tier: 'team', slug: 'red-planet-lab', featured: true, published: true,
     title: 'Red Planet Lab',
     subtitle: 'NASA Space Apps Challenge 2026: Mars exploration route planning',
     category: 'Cloud Infrastructure', tags: ['Cloud Infrastructure', 'AI & Machine Learning'],
@@ -196,10 +206,10 @@ export const projects = [
     },
   },
   {
-    id: 'SIGTRAP', slug: '5g-signaling-trap', featured: false, published: true,
+    id: 'SIGTRAP', tier: 'small', slug: '5g-signaling-trap', featured: false, published: true,
     title: '5G Signaling Trap',
     subtitle: 'DIAMETER honeypot that fingerprints signaling probes in a lab',
-    category: 'Telecommunications', tags: ['Telecommunications', 'Cybersecurity', 'SOC & Detection'],
+    category: 'Telecommunications', tags: ['Telecommunications', 'Cybersecurity'],
     status: 'completed', evidence: 'verified', date: '2026', role: 'Solo project',
     tech: ['Python', 'Sockets', 'Threads', 'DIAMETER', 'Docker Compose'],
     art: 'signal',
@@ -212,7 +222,7 @@ export const projects = [
     links: [{ label: 'Repository', href: 'https://github.com/YousefMO17/5g-signaling-trap' }],
   },
   {
-    id: 'TARPIT', slug: '5g-honeypot-tarpit', featured: false, published: true,
+    id: 'TARPIT', tier: 'small', slug: '5g-honeypot-tarpit', featured: false, published: true,
     title: '5G Core Honeypot & TCP Tarpit',
     subtitle: 'Deception lab that slows automated scanners',
     category: 'Cybersecurity', tags: ['Cybersecurity', 'Telecommunications'],
@@ -228,75 +238,36 @@ export const projects = [
     links: [{ label: 'Repository', href: 'https://github.com/YousefMO17/5G-Honeypot-Tarpit' }],
   },
   {
-    id: 'CLOUDLABS', slug: 'cloud-devops-learning-labs', featured: false, published: true,
+    id: 'CLOUDLABS', tier: 'small', slug: 'cloud-devops-learning-labs', featured: false, published: true,
     title: 'Cloud & DevOps Learning Labs',
     subtitle: 'Public engineering notebook: Python automation, Linux and AWS',
     category: 'Cloud Infrastructure', tags: ['Cloud Infrastructure'],
-    status: 'in-progress', evidence: 'verified', date: 'Oct 2026 – present', role: 'Solo',
+    status: 'learning', evidence: 'verified', date: 'Oct 2026 – present', role: 'Solo',
     tech: ['Python', 'Linux', 'Git', 'AWS'],
     art: 'grid',
     summary: 'Small reproducible labs, each on its own branch and pull request. Python labs 10–31 cover monitoring thresholds, multi-server checks, per-environment configuration and inventory validation; the Linux track starts with server investigation.',
     links: [{ label: 'Repository', href: 'https://github.com/YousefMO17/Cloud_DevOps_Learning' }],
   },
 
-  // ───────────────────────── In progress ─────────────────────────
+  // ───────────────────────── University work in development ─────────────────────────
   {
-    id: 'ATHAR', slug: 'athar', featured: true, published: true,
-    title: 'ATHAR',
-    subtitle: 'Smart search & rescue micro-rover “Jaafar” · graduation project',
-    category: 'IoT & Embedded Systems', tags: ['IoT & Embedded Systems', 'Cloud Infrastructure', 'Cloud Security'],
-    status: 'in-progress', evidence: 'cv', date: '2026–2027',
-    role: 'Cloud, platform & system integration (team member)',
-    team: 'Team graduation project at MTI. Robotics, perception, SLAM, firmware and AI are owned by teammates.',
-    tech: ['Raspberry Pi 5', 'ESP32', 'Linux', 'MQTT', 'Docker', 'Prometheus', 'Grafana', 'AWS (planned)', 'Terraform (planned)'],
-    art: 'rover',
-    summary: 'A small rover for search-and-rescue support that streams sensor and camera data to a ground station. My part is the platform: a local-first edge-to-cloud design that keeps working when Wi-Fi, the MQTT broker, the backend or the cloud link fails.',
-    problem: 'Disaster sites have unreliable connectivity. A rescue tool that stops working when the uplink drops is worse than none, so the platform has to degrade gracefully and resynchronise later.',
-    contribution: [
-      'Designing the edge-to-cloud communication architecture and MQTT data contracts for rover telemetry.',
-      'Designing failure handling for Wi-Fi, MQTT, backend and cloud outages with continued local operation.',
-      'Planning containerized platform services, monitoring and, later, AWS infrastructure with IAM access control.',
-    ],
-    statusNote: 'Design in progress. The rover, ground station and cloud services are not yet built or field-tested, and the artwork on this page is conceptual.',
-    diagram: {
-      mode: 'planned', caption: 'Target edge-to-cloud architecture (design, not yet built)',
-      nodes: [
-        { id: 's', label: 'Sensors & cameras', sub: 'env · RGB · depth', x: 90, y: 230, detail: 'Environmental sensors, RGB and depth cameras; final hardware depends on team decisions.' },
-        { id: 'e', label: 'Edge computer', sub: 'Raspberry Pi 5 · Linux', x: 280, y: 230, detail: 'Runs the rover-side services and buffers data while offline.' },
-        { id: 'q', label: 'MQTT broker', sub: 'data contracts', x: 470, y: 230, detail: 'Standardized topics and payload contracts between rover and ground station.' },
-        { id: 'g', label: 'Ground station', sub: 'local-first', x: 660, y: 230, detail: 'Keeps the operator view working without internet.' },
-        { id: 'o', label: 'Monitoring', sub: 'Prometheus · Grafana', x: 660, y: 390, detail: 'Health of links, broker and services; alerting on failures.' },
-        { id: 'c', label: 'Cloud', sub: 'AWS · Terraform · IAM', x: 880, y: 120, detail: 'Planned: sync, storage and remote dashboards when connectivity allows.' },
-      ],
-      edges: [['s', 'e'], ['e', 'q', 'MQTT'], ['q', 'g'], ['g', 'o'], ['e', 'o'], ['g', 'c', 'sync when online']],
-    },
-    milestones: [
-      { label: 'Platform requirements and failure scenarios', state: 'in-progress' },
-      { label: 'MQTT topic and payload contracts', state: 'in-progress' },
-      { label: 'Containerized ground-station services', state: 'planned' },
-      { label: 'Monitoring and alerting', state: 'planned' },
-      { label: 'AWS sync with Terraform and IAM', state: 'planned' },
-      { label: 'Integrated demo with the rover', state: 'planned' },
-    ],
-  },
-  {
-    id: 'SMARTROOM', slug: 'smart-room', featured: false, published: true,
+    id: 'SMARTROOM', tier: 'small', slug: 'smart-room', featured: false, published: true,
     title: 'Smart Room Automation & Energy Management',
-    subtitle: 'Occupancy-aware lighting and environment monitoring · premium project',
+    subtitle: 'Occupancy-aware lighting and climate monitoring · university project',
     category: 'IoT & Embedded Systems', tags: ['IoT & Embedded Systems', 'Academic Engineering'],
-    status: 'in-progress', evidence: 'requires-verification', date: '2026–2027',
-    role: 'University premium project',
+    status: 'in-development', evidence: 'requires-verification', date: '2026–2027',
+    role: 'University project',
     tech: ['Microcontroller', 'PIR', 'LD2410', 'LDR', 'DHT', 'KiCad', 'Wokwi'],
     art: 'room',
     summary: 'A small room model that switches lighting based on motion and human presence, measures ambient light, temperature and humidity, and supports a configurable timeout and manual control.',
     contribution: [
       'Sensor integration and control logic, simulated in Wokwi.',
-      'PCB design in KiCad (revision B) for manufacturing, reported and still to be confirmed with design files and test results.',
+      'Circuit board design in KiCad, still in progress.',
     ],
-    statusNote: 'Shown as in progress. The simulation exists; the PCB design, assembly and hardware tests still need to be confirmed before this is marked complete.',
+    statusNote: 'Only the Wokwi simulation is public. The circuit board, the assembly and any hardware test are not shown as done until there are photos and results.',
     links: [{ label: 'Wokwi simulation', href: 'https://wokwi.com/projects/480886383428948993' }],
     diagram: {
-      mode: 'implemented', caption: 'Control logic (simulation)',
+      mode: 'simulated', caption: 'Control logic as simulated in Wokwi',
       nodes: [
         { id: 'p', label: 'PIR', sub: 'motion', x: 100, y: 90, detail: 'Detects movement entering the room.' },
         { id: 'l', label: 'LD2410', sub: 'presence', x: 100, y: 200, detail: 'mmWave sensor that detects a still person, so lights stay on.' },
@@ -312,7 +283,7 @@ export const projects = [
 
   // ───────────────────────── Academic archive ─────────────────────────
   {
-    id: 'WEATHER', slug: 'cairo-weather-prediction', featured: false, published: true,
+    id: 'WEATHER', tier: 'small', slug: 'cairo-weather-prediction', featured: false, published: true,
     title: 'Cairo Weather Prediction',
     subtitle: 'Regression model with time-series validation and a Streamlit viewer',
     category: 'AI & Machine Learning', tags: ['AI & Machine Learning', 'Academic Engineering'],
@@ -323,7 +294,7 @@ export const projects = [
     links: [{ label: 'Repository', href: 'https://github.com/YousefMO17/NEURO-PROJECT' }],
   },
   {
-    id: 'KPIWATCH', slug: 'telecom-kpi-watchdog', featured: false, published: true,
+    id: 'KPIWATCH', tier: 'small', slug: 'telecom-kpi-watchdog', featured: false, published: true,
     title: 'Telecom KPI Watchdog',
     subtitle: 'Threshold alerts for call-drop and handover KPIs',
     category: 'Telecommunications', tags: ['Telecommunications'],
@@ -334,7 +305,7 @@ export const projects = [
     links: [{ label: 'Repository', href: 'https://github.com/YousefMO17/telecom-kpi-watchdog' }],
   },
   {
-    id: 'OHLFAULT', slug: 'overhead-line-fault', featured: false, published: true,
+    id: 'OHLFAULT', tier: 'small', slug: 'overhead-line-fault', featured: false, published: true,
     title: 'Overhead Line Fault Simulation',
     subtitle: 'Transmission-line fault detection in Proteus',
     category: 'Academic Engineering', tags: ['Academic Engineering'],
@@ -344,7 +315,7 @@ export const projects = [
     links: [{ label: 'Repository', href: 'https://github.com/YousefMO17/Overhead-Line-Fault' }],
   },
   {
-    id: 'ELEVATOR', slug: 'elevator-control-system', featured: false, published: true,
+    id: 'ELEVATOR', tier: 'small', slug: 'elevator-control-system', featured: false, published: true,
     title: 'Elevator Control System',
     subtitle: 'Digital control design simulated in Proteus',
     category: 'Academic Engineering', tags: ['Academic Engineering'],
@@ -356,23 +327,23 @@ export const projects = [
 
   // ───────────────────────── Hidden until verified ─────────────────────────
   {
-    id: 'HARRIS', slug: 'harris-fraud-detection-siem', featured: false, published: false,
+    id: 'HARRIS', tier: 'small', slug: 'harris-fraud-detection-siem', featured: false, published: false,
     title: 'Harris — Real-Time Banking Fraud Detection SIEM',
     status: 'archived', evidence: 'requires-verification', category: 'SOC & Detection', tags: ['SOC & Detection'],
     tech: ['Python', 'Flask', 'Docker', 'Splunk'],
     summary: 'On the previous site but not on the current CV and no public repository was found. Hidden until a repository or write-up confirms the scope.',
   },
   {
-    id: '5GCORE', slug: '5g-core-health-monitor', featured: false, published: false,
+    id: '5GCORE', tier: 'small', slug: '5g-core-health-monitor', featured: false, published: false,
     title: '5G Core Health Monitor',
     status: 'archived', evidence: 'requires-verification', category: 'Telecommunications', tags: ['Telecommunications'],
     tech: ['Prometheus', 'Grafana'],
     summary: 'On the previous site, but the linked repository is empty. Hidden until code or screenshots are published.',
   },
   {
-    id: 'ANIMALS', slug: 'animal-image-classification', featured: false, published: false,
+    id: 'ANIMALS', tier: 'small', slug: 'animal-image-classification', featured: false, published: false,
     title: 'Multi-Class Animal Image Classification',
-    status: 'in-progress', evidence: 'requires-verification', category: 'AI & Machine Learning', tags: ['AI & Machine Learning'],
+    status: 'in-development', evidence: 'requires-verification', category: 'AI & Machine Learning', tags: ['AI & Machine Learning'],
     tech: ['Python', 'Transfer learning'],
     summary: 'Four classes (Canidae, Felidae, Aves, Equidae). Hidden until the implementation and measured results are available.',
   },
