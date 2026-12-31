@@ -135,7 +135,7 @@ export const projects = [
     date: '2026', role: 'Team member, DEPI DevOps track capstone',
     team: 'Five-person DEPI team: Lama Ossama, Mariam Yasser, Nouran Atef, Mohamed Ossama, Youssef Mustafa.',
     tech: ['AWS', 'Terraform', 'Docker', 'Kubernetes', 'GitHub Actions', 'Trivy', 'Flask', 'Nginx', 'Prometheus', 'Grafana'],
-    cover: { src: '/images/projects/traffic-grafana', widths: [640, 1280], alt: 'Grafana dashboard from the traffic project showing vehicle counts and congestion panels' },
+    cover: { src: '/images/projects/traffic-app', widths: [640, 1280], alt: 'Traffic dashboard web page showing total records, vehicle counts and four congestion levels' },
     summary: 'A traffic-monitoring platform that collects simulated IoT sensor data and shows congestion, peak times and incidents in Grafana. The team deployed it on AWS with Terraform, Docker and Kubernetes behind Nginx, with a GitHub Actions pipeline that runs Trivy scans.',
     problem: 'Turn a simple Flask data app into something deployable and observable: infrastructure as code, containers, an automated pipeline with a security scan, and monitoring.',
     contribution: [
@@ -148,10 +148,10 @@ export const projects = [
     ],
     screens: [
       { src: '/images/projects/traffic-architecture', alt: 'Architecture diagram of the traffic platform drawn by the team', caption: 'Team architecture diagram' },
-      { src: '/images/projects/traffic-dashboard', alt: 'Traffic dashboard web page with charts of congestion and incidents', caption: 'Application dashboard' },
-      { src: '/images/projects/traffic-grafana', alt: 'Grafana dashboard with Prometheus metrics for the traffic platform', caption: 'Grafana monitoring' },
-      { src: '/images/projects/traffic-actions', alt: 'GitHub Actions run list for the project pipeline', caption: 'GitHub Actions pipeline runs' },
-      { src: '/images/projects/traffic-docker', alt: 'Terminal listing the running Docker containers of the platform', caption: 'Running containers' },
+      { src: '/images/projects/traffic-app', alt: 'Traffic dashboard web page showing total records, vehicle counts, congestion levels and recent records', caption: 'Application dashboard' },
+      { src: '/images/projects/traffic-pipeline', alt: 'GitHub Actions list of successful CI/CD runs for the team repository', caption: 'GitHub Actions pipeline runs' },
+      { src: '/images/projects/traffic-docker', alt: 'Docker Desktop listing the dashboard, collector, Jenkins, Grafana and Prometheus containers', caption: 'Containers in Docker Desktop' },
+      { src: '/images/projects/traffic-pods', alt: 'Terminal output of kubectl get pods: the dashboard and Nginx pods run, the collector pod is restarting', caption: 'Pods in a local cluster, taken while the collector was still failing' },
     ],
     diagram: {
       mode: 'implemented', caption: 'Platform flow (simplified from the team diagram)',
