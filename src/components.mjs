@@ -22,7 +22,6 @@ function edgePath(a, b) {
 const modeText = {
   implemented: 'Implemented architecture',
   simulated: 'Working in simulation · no physical hardware',
-  proposed: 'Proposed design · not built yet',
   conceptual: 'Reference architecture I am studying · not built by me',
 };
 export const diagramModes = Object.keys(modeText);
@@ -74,66 +73,10 @@ export function diagram(d, id) {
   </figure>`;
 }
 
-
-// ── Isometric scenes (original artwork) ──
-const P = (x, y, z = 0, ox = 500, oy = 250) => [+(ox + (x - y) * 0.866).toFixed(1), +(oy + (x + y) * 0.5 - z).toFixed(1)];
-const poly = (pts, cls) => `<polygon points="${pts.map((p) => p.join(',')).join(' ')}" class="${cls}"/>`;
-function box(x, y, z, w, d, h, tone = '', o = [500, 250]) {
-  const q = (a, b, c) => P(a, b, c, ...o);
-  return `<g class="iso ${tone}">${poly([q(x, y + d, z), q(x + w, y + d, z), q(x + w, y + d, z + h), q(x, y + d, z + h)], 'iso-l')}${poly([q(x + w, y, z), q(x + w, y + d, z), q(x + w, y + d, z + h), q(x + w, y, z + h)], 'iso-r')}${poly([q(x, y, z + h), q(x + w, y, z + h), q(x + w, y + d, z + h), q(x, y + d, z + h)], 'iso-t')}</g>`;
-}
-const wire = (pts, cls = '') => `<path d="M${pts.map((p) => p.join(' ')).join(' L')}" class="iso-w ${cls}"/>`;
-const floor = (n, step, o) => { let r = ''; for (let i = -n; i <= n; i++) r += wire([P(i * step, -n * step, 0, ...o), P(i * step, n * step, 0, ...o)], 'iso-floor') + wire([P(-n * step, i * step, 0, ...o), P(n * step, i * step, 0, ...o)], 'iso-floor'); return r; };
-// A small rack unit: a box with status lights on its left face.
-function rack(x, y, units, o, tone = '') {
-  let r = '';
-  for (let i = 0; i < units; i++) {
-    r += box(x, y, i * 26, 74, 74, 22, tone, o);
-    const [lx, ly] = P(x + 12, y + 74, i * 26 + 11, ...o), [mx, my] = P(x + 30, y + 74, i * 26 + 11, ...o), [nx, ny] = P(x + 62, y + 74, i * 26 + 11, ...o);
-    r += `<circle cx="${lx}" cy="${ly}" r="2.6" class="iso-led" style="--n:${i}"/><path d="M${mx} ${my} L${nx} ${ny}" class="iso-slot"/>`;
-  }
-  return r;
-}
-const scenes = {
-  // Object storage nodes around the API; blocks of a file travel in from the left.
-  vaultora() {
-    const o = [520, 205];
-    const parts = [0, 1, 2, 3, 4].map((i) => box(-20 + i * 0, 330 - i * 52 + 0, 0, 34, 34, 30, i < 3 ? 'is-on' : 'is-ghost', [600, 170])).join('');
-    return floor(5, 60, o) + wire([P(-60, 60, 0, ...o), P(150, 60, 0, ...o)], 'is-flow') + wire([P(60, -120, 0, ...o), P(60, 140, 0, ...o)], 'is-flow')
-      + rack(20, -190, 4, o) + rack(150, -60, 3, o) + rack(20, 20, 2, o, 'is-on') + rack(170, 130, 4, o) + `<g transform="translate(-60 0)">${parts}</g>`;
-  },
-  // Two people, two gateways, one conversation.
-  pulselink() {
-    const wave = (y, a, k) => { let d = ''; for (let x = 250; x <= 750; x += 6) { const t = (x - 250) / 500; d += `${x === 250 ? 'M' : 'L'}${x} ${(y + Math.sin(t * Math.PI * k) * a * Math.sin(t * Math.PI)).toFixed(1)} `; } return d; };
-    const phone = (x) => `<rect x="${x - 52}" y="120" width="104" height="210" rx="20" class="pl-phone"/><path d="M${x - 14} 136h28" class="iso-slot"/>`;
-    const bubble = (x, y, w, on) => `<rect x="${x}" y="${y}" width="${w}" height="22" rx="11" class="${on ? 'pl-b pl-b--on' : 'pl-b'}"/>`;
-    return `<path d="${wave(225, 74, 7)}" class="pl-wave"/><path d="${wave(225, 46, 11)}" class="pl-wave pl-wave--2"/><path d="${wave(225, 26, 15)}" class="pl-wave pl-wave--3"/>
-      ${phone(195)}${phone(805)}${bubble(156, 168, 56, 1)}${bubble(178, 200, 56, 0)}${bubble(156, 232, 40, 1)}${bubble(766, 168, 56, 0)}${bubble(788, 200, 56, 1)}${bubble(766, 232, 44, 0)}
-      ${[400, 600].map((x) => `<g class="pl-hub"><circle cx="${x}" cy="225" r="44"/><circle cx="${x}" cy="225" r="30"/><path d="M${x - 14} 219h28M${x - 14} 231h28"/></g>`).join('')}
-      <path d="M444 225h112" class="iso-w is-flow"/>`;
-  },
-  // A radio mast beside a cluster of network functions.
-  nexatel() {
-    const o = [590, 250], hex = (cx, cy, r, c) => poly([0, 1, 2, 3, 4, 5].map((i) => [+(cx + r * Math.cos((i * 60 - 30) * Math.PI / 180)).toFixed(1), +(cy + r * Math.sin((i * 60 - 30) * Math.PI / 180)).toFixed(1)]), c);
-    const mast = `<g class="nx-mast"><path d="M210 385 L250 95 L290 385 M218 330 L276 285 M282 330 L225 285 M227 260 L268 220 M273 260 L233 220 M236 195 L262 160 M264 195 L240 160 M250 95V62"/><path d="M236 118h28M232 140h36"/></g>`;
-    const arcs = [1, 2, 3, 4].map((i) => `<path d="M${250 + i * 30} ${78 - i * 16} A${36 * i} ${36 * i} 0 0 1 ${250 + i * 30} ${78 + i * 30}" class="a-ring" style="opacity:${1 - i * 0.18}"/>`).join('');
-    const pods = [[560, 150], [642, 150], [724, 150], [601, 220], [683, 220], [765, 220]];
-    return floor(5, 56, [560, 210]) + box(-110, -110, 0, 220, 220, 16, '', [650, 300]) + mast + arcs
-      + pods.map(([x, y], i) => hex(x, y, 40, i % 3 === 1 ? 'nx-hex nx-hex--on' : 'nx-hex') + `<path d="M${x - 11} ${y - 5}h22M${x - 11} ${y + 5}h14" class="iso-slot"/>`).join('') + `<path d="M340 200 C420 200 440 185 518 165" class="iso-w is-flow"/>`;
-  },
-  // Four layers: hardware, hypervisor, networks and machines, services.
-  stratocore() {
-    const o = [500, 262], L = (z, tone) => box(-120, -120, z, 240, 240, 12, tone, o);
-    const posts = [[-120, 120], [120, 120], [120, -120]].map(([x, y]) => wire([P(x, y, 0, ...o), P(x, y, 208, ...o)], 'is-dash')).join('');
-    const cubes = (z, list, h) => list.map(([x, y, on]) => box(x, y, z, 52, 52, h, on ? 'is-on' : '', o)).join('');
-    return floor(6, 60, [500, 250]) + L(0, '') + cubes(12, [[-100, -100], [-26, -100], [48, -100], [-100, 48], [48, 48]], 26) + L(70, 'is-deep') + L(128, '') + cubes(140, [[-100, -100, 1], [48, -100], [-26, -26], [-100, 48], [48, 48, 1]], 34) + posts + L(204, 'is-glass');
-  },
-};
-
 // Procedural, deterministic cover art for projects without photographs. Always labelled.
 function rng(seed) { let s = 0; for (const c of seed) s = (s * 31 + c.charCodeAt(0)) >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32); }
 
-export function art(kind, seed, label, concept = false) {
+export function art(kind, seed, label) {
   const r = rng(seed + kind);
   let body = '';
   if (kind === 'pipeline') {
@@ -155,17 +98,15 @@ export function art(kind, seed, label, concept = false) {
   } else if (kind === 'room') {
     body = `<g class="a-line"><path d="M250 130 L500 60 L750 130 L750 360 L500 430 L250 360 Z"/><path d="M500 60 L500 290 M250 130 L500 200 L750 130 M500 200 L500 430"/></g>
       <circle cx="500" cy="245" r="70" class="a-ring"/><circle cx="500" cy="245" r="120" class="a-ring" style="opacity:.5"/><circle cx="500" cy="245" r="6" class="a-dot"/>`;
-  } else if (scenes[kind]) {
-    body = kind === 'stratocore' ? `<g transform="translate(110 62) scale(.78)">${scenes[kind]()}</g>` : kind === 'vaultora' ? `<g transform="translate(70 52) scale(.86)">${scenes[kind]()}</g>` : scenes[kind]();
   } else {
     for (let x = 0; x < 12; x++) for (let y = 0; y < 6; y++) {
       const v = r();
       body += `<rect x="${70 + x * 72}" y="${50 + y * 62}" width="56" height="46" rx="3" class="${v > 0.78 ? 'a-box a-box--on' : 'a-box'}" style="opacity:${(0.25 + v * 0.75).toFixed(2)}"/>`;
     }
   }
-  return `<div class="art art--${kind}" role="img" aria-label="${attr(`${concept ? 'Concept illustration' : 'Illustration'} for ${label} (not a photograph or a screenshot)`)}">
+  return `<div class="art art--${kind}" role="img" aria-label="${attr(`Illustration for ${label} (not a photograph or a screenshot)`)}">
     <svg viewBox="0 0 1000 460" aria-hidden="true" preserveAspectRatio="xMidYMid slice">${body}</svg>
-    <span class="art__tag">${concept ? 'Concept illustration' : 'Illustration'}</span>
+    <span class="art__tag">Illustration</span>
   </div>`;
 }
 
@@ -176,7 +117,7 @@ const heroNodes = [
   { id: 'cont', label: 'Containers', sub: 'Docker · Kubernetes', x: 86, y: 13, href: '/projects/intelligent-traffic-management-dashboard/', ico: 'M12 3 4 7.5v9L12 21l8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9' },
   { id: 'sec', label: 'Security', sub: 'scans, traps', x: 12, y: 50, href: '/projects/5g-signaling-trap/', ico: 'M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z' },
   { id: 'net', label: 'Networks', sub: 'telecom, IoT', x: 88, y: 50, href: '/projects/menawar/', ico: 'M12 20v-6M8 20v-3M16 20V10M4 20v-1M20 20V6' },
-  { id: 'store', label: 'Storage', sub: 'Vaultora', x: 14, y: 87, href: '/projects/vaultora/', building: true, ico: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3' },
+  { id: 'mon', label: 'Monitoring', sub: 'Prometheus · Grafana', x: 14, y: 87, href: '/projects/intelligent-traffic-management-dashboard/', ico: 'M4 19h16M6 15l4-5 3 3 5-7' },
   { id: 'robot', label: 'Robotics', sub: 'ATHAR', x: 86, y: 87, href: '/projects/athar/', building: true, ico: 'M5 9h14v7H5zM8 16v3M16 16v3M12 9V5M9 12h.01M15 12h.01' },
 ];
 export function heroTopology(portraitHtml) {

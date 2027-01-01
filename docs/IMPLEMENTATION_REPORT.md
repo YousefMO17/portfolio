@@ -1,7 +1,7 @@
 # Implementation report: 2027 professional upgrade (v5)
 
-31 December 2026. Local branch only. Nothing was pushed or deployed. The production version is tagged
-`v4-production-baseline`.
+31 December 2026. Released the same day. On 1 January 2027 the owner removed the unfinished
+projects and the plans from the site; this report describes what remains.
 
 ## Audit
 The live home page matched a local build of `main` (`7384b34`), the working tree was clean and all checks passed. The
@@ -9,10 +9,8 @@ static generator, the CSP, the contact function and the content model were sound
 
 ## What changed
 - **Home**: new headline, identity line, five actions, an interactive hero map linked to real projects, a "right now" strip.
-- **Projects**: Vaultora, PulseLink, NexaTel and StratoCore as flagships; ATHAR as its own feature; InfraMind as a shared
-  layer; smaller projects only on the projects page.
-- **Case studies**: one data-driven template. Planned projects show only the sections they have earned.
-- **New pages**: `/roadmap/`, `/inframind/` and four project pages.
+- **Projects**: ATHAR as its own feature; smaller projects only on the projects page.
+- **Case studies**: one data-driven template. A project shows only the sections it has evidence for.
 - **3AL SERVER**: five series, two documentaries, six Behind the Scenes episodes and eight reels, with filters.
 - **GitHub list** on `/projects/`, from a saved snapshot with a "checked on" date.
 - **Commands**: `portfolio:sync`, `portfolio:validate`, `/portfolio-update`.
@@ -23,7 +21,7 @@ static generator, the CSP, the contact function and the content model were sound
   server address. Both are fixed.
 - The reel dialog sent every visitor to the channel page. It now opens the exact video.
 - An obsolete `interest-cohort` directive logged a browser warning on every page.
-- Navigation switches to the menu button at 1000 px, so eight links always fit.
+- Navigation switches to the menu button at 1000 px, so the links always fit.
 
 ## Removed, with the reason
 - Tool marquees and rotating columns: decoration that repeated the skills section.

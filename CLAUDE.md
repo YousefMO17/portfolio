@@ -11,8 +11,8 @@ Never present him as a frontend, backend or full-stack developer, or as senior, 
 - The current CV (`public/documents/Youssef_Mustafa_CV.pdf`) is the source of truth.
 - Target/future CV drafts are private and must never be published or linked.
 - Never invent employment, awards, rankings, metrics, certifications, repos, links, dates or photos.
-- Planned and concept work is always labelled (`status`, diagram `mode`, badges). Progress counts are
-  edited by hand; nothing advances by date.
+- No planned projects, planned skills, roadmaps or future dates on the site or in this repository. The owner's plans are
+  private. A project is added only when it exists and is documented.
 - Trainee/intern titles stay exactly as certificates and the CV state them.
 - A course completion is not a certification (e.g. DolfinED “RHCSA Admin I” course ≠ Red Hat RHCSA).
 - Results in case studies must be measured and sourced; team-reported numbers say so.
@@ -23,14 +23,12 @@ Never present him as a frontend, backend or full-stack developer, or as senior, 
 Content: `content/*.mjs`, larger projects in `content/projects/`, saved public data in `content/synced/` (written only by
 the sync). Templates: `src/`. Static: `public/`. Output: `dist/` (git-ignored).
 Contact backend: `api/contact.js` (Vercel function, Resend; EmailJS fallback).
-Design (v5): dark navy and graphite, cyan accent; emerald = finished, amber = building, violet dashed = planned. No neon
+Design (v5): dark navy and graphite, cyan accent; emerald = finished, amber = building, violet = reference design. No neon
 overload, no matrix effects, no fake terminals or stats, no percentages for skills.
 
 ## Content decisions by the owner
-- Flagship projects, in order: Vaultora, PulseLink, NexaTel, StratoCore. ATHAR (Jaafar R01, Sfaroot R02) runs in parallel.
-- InfraMind is a shared capability, never a fifth project. Say what exists and what is design.
-- NexaTel is a simulated lab, never a real operator network. ATHAR is simulation until hardware evidence exists.
-- The 2027 roadmap is public. The old Engineering Journey (sessions, labs, crash-course lists) stays private.
+- ATHAR (Jaafar R01, Sfaroot R02) is the graduation project and leads the site. It is simulation until hardware evidence exists.
+- Roadmaps, study plans and the old Engineering Journey (sessions, labs, crash-course lists) stay private.
 - Harris SIEM and 5G Core Health Monitor stay hidden.
 - The repository is public: never write unpublished episode titles in it, not even as drafts.
 - Reel animations are never project evidence. No view or subscriber numbers.

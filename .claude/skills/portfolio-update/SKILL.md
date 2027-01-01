@@ -1,17 +1,17 @@
 ---
 name: portfolio-update
-description: Update this portfolio with evidence. Use when a project, video, certificate, skill, roadmap item, screenshot or CV changes, or when the owner runs /portfolio-update.
+description: Update this portfolio with evidence. Use when a project, video, certificate, skill, screenshot or CV changes, or when the owner runs /portfolio-update.
 ---
 
 # Portfolio update
 
-The owner describes what changed, for example `/portfolio-update Vaultora milestone 03 is finished` or
+The owner describes what changed, for example `/portfolio-update ATHAR hardware test is finished` or
 `/portfolio-update new documentary on YouTube`. With no description, run steps 1 and 3 and report what is out of date.
 
 ## Rules that never bend
 - Read `CLAUDE.md` first. No invented results, dates, links, views, certifications or screenshots.
 - A status moves up only with evidence you opened yourself: a repository, a test report, a public URL, a certificate.
-- Planned projects have no screenshots, results or repository links. `portfolio:validate` enforces this.
+- Never add planned projects, planned skills, roadmaps or target dates. The owner's plans are private.
 - The repository is public. Never write unpublished video titles, private project details, tokens or personal data in it.
 - Do not push, open a pull request, deploy or publish unless the owner asks for that in this conversation.
 
@@ -33,8 +33,7 @@ The owner describes what changed, for example `/portfolio-update Vaultora milest
 ## Where things live
 | Change | File |
 |---|---|
-| Project status, results, case study | `content/projects/<slug>.mjs` (flagships, ATHAR) or `content/projects.mjs` |
-| Roadmap | `content/roadmap.mjs` (its status must equal the project's status) |
+| Project status, results, case study | `content/projects/<slug>.mjs` (ATHAR) or `content/projects.mjs` |
 | Video or series | `content/videos.mjs`, `content/series.mjs` |
 | Skill | `content/skills.mjs` (`via` + `href` are the evidence) |
 | Certificate, competition, experience | `content/credentials.mjs`, `content/achievements.mjs`, `content/experience.mjs` |

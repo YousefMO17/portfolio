@@ -34,9 +34,8 @@ export default {
       { id: 'q', label: 'MQTT broker', sub: 'Mosquitto · ACLs', x: 545, y: 230, detail: 'A real broker with one identity and one set of permissions per robot. Tested on one computer, not over Wi-Fi.' },
       { id: 'j', label: 'Jaafar · R01', sub: 'main rover, virtual', x: 790, y: 110, detail: 'Explores, decides from his own map when to deploy the scout, sets the meeting point and collects Sfaroot’s data. Simulated.' },
       { id: 's', label: 'Sfaroot · R02', sub: 'scout, virtual', x: 790, y: 350, detail: 'Explores spaces Jaafar cannot enter, buffers events on disk while offline and synchronises when docked. Simulated.' },
-      { id: 'hw', label: 'Physical robots', sub: 'Pi 5 · ESP32', x: 545, y: 400, state: 'planned', detail: 'Planned. Raspberry Pi 5 and ESP32 are candidates only. No hardware is selected, built or tested.' },
     ],
-    edges: [['o', 'c', 'live view'], ['gs', 'c'], ['c', 'q'], ['q', 'j', 'commands · events'], ['q', 's'], ['s', 'j', 'sync at docking'], ['hw', 'q', 'later']],
+    edges: [['o', 'c', 'live view'], ['gs', 'c'], ['c', 'q'], ['q', 'j', 'commands · events'], ['q', 's'], ['s', 'j', 'sync at docking']],
   },
   dataflow: [
     { t: 'Observe', d: 'A simulated camera and range sensor give each robot only what it could see. No ground truth reaches the robot.' },
@@ -79,7 +78,6 @@ export default {
     implementedLabel: 'Working in simulation',
     implemented: ['Two independent virtual robots', 'Command center dashboard', 'MQTT communication with access rules', 'Offline buffering and replay', 'Manifest synchronisation with checksums', 'Exploration, path planning and shared maps', 'Adaptive bandwidth control', 'Mission history and reports in Arabic and English'],
     developing: ['Preparing hardware, mapping and system integration', 'Review of open implementation choices'],
-    planned: ['Physical robots, motors and docking', 'Firmware and ROS 2', 'Real mapping (SLAM)', 'The AI team’s model on a Raspberry Pi', 'Tests over real Wi-Fi'],
   },
   screens: [
     { src: '/images/projects/athar-mission-control', alt: 'ATHAR mission control page with a map of both virtual robots, driving controls and a stop button', caption: 'Mission control, simulation mode' },
@@ -94,5 +92,4 @@ export default {
     { label: 'Project status', href: 'https://github.com/YousefMO17/ATHAR/blob/main/PROJECT_STATUS.md' },
     { label: 'Durable buffer design', href: 'https://github.com/YousefMO17/ATHAR/blob/main/docs/DURABLE_BUFFER.md' },
   ],
-  inframind: { now: 'Link probes, round-trip times, buffer statistics, fault injection and persistent mission history, all inside ATHAR’s own dashboard.', next: 'Expose the same health data to the shared monitoring layer once the hardware exists.' },
 };

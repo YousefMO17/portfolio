@@ -26,11 +26,9 @@ markup. Options considered:
 
 | Route | Source |
 |---|---|
-| `/` | Hero map, "right now" strip, flagship projects, ATHAR, completed work, focus and experience, roadmap teaser, recognition, 3AL SERVER |
-| `/projects/` | Project explorer with filters, InfraMind strip, architectures explorer, GitHub list |
+| `/` | Hero map, "right now" strip, ATHAR, completed work, focus and experience, recognition, 3AL SERVER |
+| `/projects/` | Project explorer with filters, architectures explorer, GitHub list |
 | `/projects/<slug>/` | Case study for every project that is not `published: false`. Sections appear only when their data exists |
-| `/roadmap/` | January to August 2027, with finished work kept in its own section |
-| `/inframind/` | The shared monitoring capability, and what each project has today |
 | `/about/` | About, education, timeline, skills by evidence, how I work with AI |
 | `/creator/` | 3AL SERVER: series, documentaries, short videos with filters, writing |
 | `/achievements/` | IEEE IC-SIT 2026 and NASA Space Apps 2026 with galleries |
@@ -39,8 +37,8 @@ markup. Options considered:
 | `/api/contact` | Vercel Serverless Function, see [CONTACT_SYSTEM.md](CONTACT_SYSTEM.md) |
 | `/journal/` | Not generated until a lab or article has `published: true` |
 
-The Engineering Journey page (`/journey/`) was removed in v4 because it exposed private sessions and labs. The 2027 roadmap
-is a separate, forward-looking page that the owner asked for. It must not bring the private material back.
+The Engineering Journey page (`/journey/`) was removed in v4 because it exposed private sessions and labs.
+Plans and roadmaps do not belong on the site.
 
 ## Synced data
 `npm run portfolio:sync` saves public YouTube and GitHub data in `content/synced/`. The build merges it under the
@@ -50,11 +48,11 @@ makes no third-party requests, which keeps the CSP strict and removes rate limit
 
 ## Front end (v5, cyber infrastructure)
 - **Design**: evolved from v4. Deep navy and graphite, one cyan accent, and status colours that carry meaning: emerald for
-  finished, amber for building, violet and dashed for planned. Gradient text only in the hero and the footer.
+  finished, amber for building, violet and dashed for reference designs. Gradient text only in the hero and the footer.
 - **CSS** (`public/css/site.css`): one stylesheet, dark only. Geist, JetBrains Mono and IBM Plex Sans Arabic, self-hosted.
   The Arabic font loads only when a page contains Arabic.
 - **JS** (`public/js/site.js`): progressive enhancement only. Every page works without it.
 - **Motion**: SVG packets in the hero map and diagrams. Off on small screens (hero) and with `prefers-reduced-motion`.
 - **Diagrams** are data rendered to interactive SVG, with a card list on phones and a text list for everyone. The mode is
-  printed on each one: implemented, simulated, proposed or conceptual.
+  printed on each one: implemented, simulated or conceptual.
 - **Illustrations** are original SVG with a visible label. Animations from videos are never project evidence.

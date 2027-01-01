@@ -2,7 +2,6 @@
 
 | Asset | Source | Rights |
 |---|---|---|
-| `images/projects/vaultora-*`, `media/vaultora-02-demo.mp4` | Owner's public repository `vaultora-cloud-storage`, `docs/` | Owner's work |
 | `images/projects/athar-*` | Public repository `ATHAR`, `docs/screenshots/` | Team's work. Simulation screenshots |
 | `images/projects/traffic-*` | Team's own screenshots from the DEPI capstone | Team's work. The browser bar with the server address was cropped out |
 | Floor plan inside `athar-3d` | Swiss Dwellings dataset, as credited in the ATHAR repository | CC BY 4.0, credited in the caption |

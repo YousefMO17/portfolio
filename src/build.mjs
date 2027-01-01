@@ -16,8 +16,6 @@ import { labs, articles } from '../content/journal.mjs';
 import { creator } from '../content/creator.mjs';
 import { series } from '../content/series.mjs';
 import { videos, videoTopics } from '../content/videos.mjs';
-import { roadmap } from '../content/roadmap.mjs';
-import { inframind } from '../content/inframind.mjs';
 import { github } from '../content/github.mjs';
 import { mergeVideos } from '../scripts/lib/sync-core.mjs';
 
@@ -45,13 +43,12 @@ const synced = { github: json('github.json'), youtube: json('youtube.json') };
 const shown = mergeVideos(videos, synced.youtube.videos).filter((v) => DRAFTS || (v.public !== false && v.status !== 'draft'));
 const reels = shown.filter((v) => v.kind === 'short').sort((a, b) => String(b.date).localeCompare(String(a.date)));
 const longs = shown.filter((v) => v.kind === 'long' && (v.status === 'published' || DRAFTS)).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || String(b.date).localeCompare(String(a.date)));
-const flagship = pub.filter((p) => p.tier === 'flagship').sort((a, b) => a.order - b.order);
 const fmtDate = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d || '') ? new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : d || '');
 
 // ─────────────────────────── Fragments ───────────────────────────
 const cover = (p, sizes, eager = false) => p.cover
   ? `<div class="cover">${img(p.cover.src, { widths: p.cover.widths, alt: p.cover.alt, sizes, eager })}</div>`
-  : art(p.art || 'grid', p.id, p.title, p.evidence === 'concept');
+  : art(p.art || 'grid', p.id, p.title);
 
 const tags = (list) => `<ul class="tags">${list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
 
@@ -117,7 +114,7 @@ function skillsExplorer() {
       const list = g.skills.filter((x) => stageOf(x) === k);
       return list.length ? `<div class="sk" data-stage="${k}"><p class="sk__h"><i class="lvl lvl--${k}" aria-hidden="true"></i>${esc(st.label)}</p><ul>${list.map((x) => `<li class="skill"><span>${esc(x.name)}</span>${x.via ? `<span class="skill__via">${via(x)}</span>` : ''}</li>`).join('')}</ul></div>` : '';
     }).join('')}</section>`).join('')}</div>
-    <p class="note">No percentages. Every hands-on skill names the project or training behind it. Planned items are not claims.</p>
+    <p class="note">No percentages. Every hands-on skill names the project or training behind it.</p>
   </div>`;
 }
 
@@ -196,24 +193,6 @@ function githubPanel() {
     <p class="note">Public repositories only. Checked on ${esc(fmtDate(synced.github.verifiedAt))}; the details are saved with the site, so this list works even when GitHub does not. ${link(profile.links.github, 'Full profile')}</p>`;
 }
 
-const flagCard = (p) => `<article class="fcard fcard--${p.slug}${p.order === 1 ? ' fcard--lead' : ''}" data-reveal data-spot>
-    <a class="pcard__link" href="/projects/${p.slug}/" aria-label="${attr(`${p.title}: ${p.subtitle}`)}"></a>
-    <div class="fcard__media">${cover(p, '50vw')}</div>
-    <div class="fcard__body">
-      <p class="pcard__meta"><span>${esc(p.category)}</span></p>
-      <h3>${esc(p.title)}</h3><p class="pcard__sub">${esc(p.subtitle)}</p>
-      ${p.order === 1 ? `<dl class="fcard__facts">${p.results.slice(0, 2).map((r) => `<div><dt class="mono">${esc(r.k)}</dt><dd>${esc(r.v)}</dd></div>`).join('')}</dl>` : ''}
-      <ul class="pcard__tech">${p.tech.slice(0, p.order === 1 ? 6 : 4).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-      <div class="pcard__foot">${badge(p.status)}${p.progress ? `<span class="pcard__result">${esc(p.progress)}</span>` : ''}<span class="pcard__go" aria-hidden="true">${icon('arrow')}</span></div>
-    </div>
-  </article>`;
-
-const infraStrip = () => `<a class="istrip" href="/inframind/" data-reveal data-spot>
-    <span class="istrip__lines" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span><strong>InfraMind</strong> <span class="istrip__sub">The monitoring and automation layer these projects are meant to share. A capability, not a fifth project.</span></span>
-    <span class="istrip__caps mono" aria-hidden="true">metrics · logs · health · alerts · automation</span>
-  </a>`;
-
 function systemsExplorer(prefix) {
   const items = architectures.map((a) => {
     const p = a.project ? byId[a.project] : null;
@@ -231,7 +210,7 @@ function systemsExplorer(prefix) {
 
 const ctaRow = () => `<div class="cta-row">
   <a class="btn btn--primary" href="/projects/" data-magnetic>Explore my projects ${icon('arrow')}</a>
-  <a class="btn" href="/roadmap/">View engineering roadmap</a>
+  <a class="btn" href="/credentials/">View certificates</a>
   <a class="btn btn--ghost" href="${profile.cv.href}" download>${icon('download')} Download CV</a>
 </div>`;
 
@@ -261,12 +240,6 @@ function home() {
     <div class="hero__visual">${heroTopology(portrait)}</div>
   </div>
   <ul class="now" aria-label="Right now">${profile.now.map((n) => `<li><a href="${n.href}"><span class="now__k mono">${esc(n.k)}</span><strong>${esc(n.v)}</strong><span class="now__d">${esc(n.d)}</span></a></li>`).join('')}</ul>
-</section>
-
-<section class="section" aria-labelledby="flag-title">
-  ${head('Infrastructure projects', 'Four systems, built in order', 'One is in development and has test evidence. Three are planned, and marked that way until there is something to prove.', 'flag-title')}
-  <div class="flag">${flagship.map(flagCard).join('')}</div>
-  ${infraStrip()}
 </section>
 
 <section class="section" aria-labelledby="athar-title">
@@ -299,12 +272,6 @@ function home() {
   <p class="more"><a class="btn btn--ghost" href="/about/">Experience and skills by evidence ${icon('arrow')}</a></p>
 </section>
 
-<section class="section" aria-labelledby="rm-title">
-  ${head('Roadmap 2027', 'Where this is going', 'My intended path from January to August 2027. Dates are estimates; statuses change only with evidence.', 'rm-title')}
-  <ol class="path" data-reveal>${roadmap.tracks[0].items.map((i) => `<li class="path__i path__i--${i.status}"><a href="${i.href}"><strong>${esc(i.title)}</strong>${badge(i.status)}<span>${esc(i.detail)}</span></a></li>`).join('')}</ol>
-  <p class="more"><a class="btn btn--ghost" href="/roadmap/">View the engineering roadmap ${icon('arrow')}</a></p>
-</section>
-
 <section class="section" aria-labelledby="ach-title">
   ${head('Recognition', 'Competitions and certificates', '', 'ach-title')}
   <div class="ach-teasers">
@@ -335,12 +302,12 @@ function home() {
 // ─────────────────────────── Projects index ───────────────────────────
 function projectsIndex() {
   const usedCats = categories.filter((c) => pub.some((p) => p.tags.includes(c)));
-  const usedStatus = ['in-development', 'completed', 'learning', 'prototype', 'tested', 'planned', 'archived'].filter((s) => pub.some((p) => p.status === s));
+  const usedStatus = ['in-development', 'completed', 'learning', 'prototype', 'tested', 'archived'].filter((s) => pub.some((p) => p.status === s));
   // Bigger work first, then smaller projects; the archive goes last.
   const small = pub.filter((p) => p.tier === 'small' && p.status !== 'archived'), archive = pub.filter((p) => p.status === 'archived');
-  const sorted = [...flagship.slice(0, 1), bySlug['athar'], ...pub.filter((p) => p.tier === 'team'), ...flagship.slice(1), ...small, ...archive];
+  const sorted = [bySlug['athar'], ...pub.filter((p) => p.tier === 'team'), ...small, ...archive];
   const body = `
-${pageHero('Work', 'Projects', 'Infrastructure, security, networking and telecom work. Each project shows its real status, and planned ones say so.')}
+${pageHero('Work', 'Projects', 'Infrastructure, security, networking and telecom work. Each project shows its real status.')}
 <section class="section section--tight" aria-label="Project explorer" data-explorer>
   <div class="explorer__controls">
     <div class="filters" role="group" aria-label="Filter by status"><button type="button" class="filter" data-filter-status="all" aria-pressed="true">All</button>${usedStatus.map((s) => `<button type="button" class="filter" data-filter-status="${s}" aria-pressed="false">${statusLabel[s]}</button>`).join('')}</div>
@@ -351,7 +318,6 @@ ${pageHero('Work', 'Projects', 'Infrastructure, security, networking and telecom
   <p class="explorer__count mono" aria-live="polite" data-filter-count>${sorted.length} projects</p>
   <div class="pgrid">${sorted.map((p) => projectCard(p)).join('')}</div>
   <p class="explorer__empty" hidden data-filter-empty>No project matches those filters yet.</p>
-  ${infraStrip()}
 </section>
 <section class="section" aria-labelledby="sys2-title">
   ${head('Systems', 'Architectures behind the work', 'Select a component to see its role. Each diagram says whether it is implemented, simulated or only a reference I am studying.', 'sys2-title')}
@@ -367,18 +333,15 @@ ${pageHero('Work', 'Projects', 'Infrastructure, security, networking and telecom
 // ─────────────────────────── Case studies ───────────────────────────
 function caseStudy(p) {
   const ach = achievements.find((a) => a.id === p.gallery);
-  const concept = p.evidence === 'concept';
   const sec = (id, title, html) => html ? `<section class="cs-section" id="${id}" data-reveal><h2>${title}</h2>${html}</section>` : '';
   const list = (arr) => arr && arr.length ? `<ul class="bullets">${arr.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
   const related = pub.filter((q) => q.slug !== p.slug && q.status !== 'archived' && q.tags.some((t) => p.tags.includes(t))).slice(0, 3);
   const sl = p.scopeLists;
-  const scopeHtml = sl ? `<div class="scope">${[['implemented', sl.implementedLabel || 'Implemented', 'done'], ['developing', 'Currently developing', 'now'], ['planned', 'Planned', 'plan']].map(([k, t, c]) => `<div class="scope__col scope__col--${c}"><h3>${esc(t)}</h3><ul>${sl[k].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>` : '';
+  const scopeHtml = sl ? `<div class="scope">${[['implemented', sl.implementedLabel || 'Implemented', 'done'], ['developing', 'Currently developing', 'now']].map(([k, t, c]) => `<div class="scope__col scope__col--${c}"><h3>${esc(t)}</h3><ul>${sl[k].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>` : '';
   const flow = p.dataflow ? `<ol class="flow">${p.dataflow.map((f) => `<li><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p></li>`).join('')}</ol>` : '';
   const decisions = p.decisions ? `<div class="dec">${p.decisions.map((d) => `<article data-spot><h3>${esc(d.q)}</h3><p>${esc(d.why)}</p><p class="dec__cost"><strong>Trade-off:</strong> ${esc(d.cost)}</p></article>`).join('')}</div>` : '';
   const challenges = p.challenges ? `<div class="chal">${p.challenges.map((c) => `<article><h3>${esc(c.p)}</h3><dl><div><dt>Cause</dt><dd>${esc(c.c)}</dd></div><div><dt>Fix</dt><dd>${esc(c.f)}</dd></div></dl></article>`).join('')}</div>` : '';
   const video = p.video ? `<figure class="cs-video"><video controls preload="none" playsinline poster="${p.video.poster}-1280.webp" width="1280" height="720" aria-label="${attr(p.video.label)}"><source src="${p.video.src}" type="video/mp4"></video><figcaption>${esc(p.video.caption)} ${esc(p.video.duration)}, no sound.</figcaption></figure>` : '';
-  const im = p.inframind;
-  const imHtml = im ? `${im.now ? `<p><strong>Today:</strong> ${esc(im.now)}</p>` : ''}<p><strong>Planned:</strong> ${esc(im.next)}</p><p><a class="arrow" href="/inframind/">How InfraMind is meant to work</a></p>` : '';
   const diag = p.diagram ? diagram(p.diagram, p.id) : '';
   const body = `
 <article class="cs cs--${p.slug}">
@@ -395,17 +358,16 @@ function caseStudy(p) {
     </dl>
     ${p.links && p.links.length ? `<div class="cta-row">${p.links.slice(0, 1).map((l) => link(l.href, l.label.toLowerCase().includes('repository') ? 'View on GitHub' : l.label, 'btn btn--primary')).join('')}${p.video ? '<a class="btn" href="#demo">Watch the demo</a>' : ''}</div>` : ''}
   </header>
-  ${concept ? `<p class="cs-banner"><strong>Planned project.</strong> No code, screenshots or results exist yet. This page describes the idea and how I will know it is done.</p>` : ''}
   <div class="cs-cover${p.cover ? '' : ' cs-cover--art'}">${cover(p, '100vw', true)}</div>
   <div class="cs-body">
     <aside class="cs-toc" aria-label="On this page"><p class="mono">On this page</p><ol data-toc></ol></aside>
     <div class="cs-main">
-      ${sec('overview', concept ? 'Concept' : 'Overview', `<p class="cs-summary">${esc(p.summary)}</p>${p.statusNote ? `<p class="callout">${esc(p.statusNote)}</p>` : ''}${p.scope ? `<p class="callout">${esc(p.scope)}</p>` : ''}`)}
+      ${sec('overview', 'Overview', `<p class="cs-summary">${esc(p.summary)}</p>${p.statusNote ? `<p class="callout">${esc(p.statusNote)}</p>` : ''}${p.scope ? `<p class="callout">${esc(p.scope)}</p>` : ''}`)}
       ${sec('status', 'Development status', scopeHtml)}
-      ${sec('problem', concept ? 'Why this project' : 'The engineering challenge', p.problem ? `<p>${esc(p.problem)}</p>` : '')}
+      ${sec('problem', 'The engineering challenge', p.problem ? `<p>${esc(p.problem)}</p>` : '')}
       ${sec('objectives', 'Objectives', list(p.objectives))}
-      ${sec('architecture', concept ? 'Proposed architecture' : 'System architecture', (p.architecture ? `<p>${esc(p.architecture)}</p>` : '') + diag)}
-      ${sec('stack', concept ? 'Technologies I plan to use' : 'Technology stack', tags(p.tech))}
+      ${sec('architecture', 'System architecture', (p.architecture ? `<p>${esc(p.architecture)}</p>` : '') + diag)}
+      ${sec('stack', 'Technology stack', tags(p.tech))}
       ${sec('dataflow', 'How data moves', flow)}
       ${sec('contribution', p.team ? 'My contribution and the team' : 'My contribution', list(p.contribution) + (p.team ? `<p class="note">${esc(p.team)}</p>` : ''))}
       ${sec('decisions', 'Engineering decisions', decisions)}
@@ -414,10 +376,6 @@ function caseStudy(p) {
       ${sec('challenges', 'Problems and fixes', challenges)}
       ${sec('results', p.status === 'completed' ? 'Verified results' : 'Verified test results', p.results ? `<div class="cs-stats">${p.results.map((r) => `<div data-spot><p class="stat mono">${esc(r.k)}</p><p>${esc(r.v)}</p></div>`).join('')}</div>${p.resultsNote ? `<p class="note">${esc(p.resultsNote)}</p>` : ''}` : '')}
       ${sec('demo', 'Demo', video)}
-      ${sec('milestones', concept ? 'Planned milestones' : 'Milestones', p.milestones ? `<ol class="milestones">${p.milestones.map((m) => `<li class="ms ms--${m.state}">${badge(m.state)} ${esc(m.label)}</li>`).join('')}</ol>` : '')}
-      ${sec('done-when', 'Done means', p.doneWhen ? `<p>${esc(p.doneWhen)}</p>` : '')}
-      ${sec('monitoring', 'Monitoring and InfraMind', imHtml)}
-      ${sec('next', 'What comes next', p.planned ? `<p>${esc(p.planned)}</p>` : '')}
       ${sec('screens', 'Screenshots', p.screens ? `<div class="shots">${p.screens.map((s) => `<figure class="shots__i"><button type="button" class="gallery__btn" data-lightbox-open="${s.src}-1280.webp" data-caption="${attr(s.caption)}" data-group="${p.slug}" aria-label="${attr('Open image: ' + s.caption)}">${img(s.src, { widths: [640, 1280], alt: s.alt, sizes: '(min-width: 900px) 400px, 100vw' })}</button><figcaption>${esc(s.caption)}</figcaption></figure>`).join('')}</div>` : '')}
       ${ach ? sec('gallery', 'From the competition', gallery(ach) + `<p><a class="arrow" href="/achievements/#${ach.id}">${esc(ach.event)} story</a></p>`) : ''}
       ${sec('lessons', 'Lessons learned', list(p.lessons))}
@@ -428,55 +386,7 @@ function caseStudy(p) {
   ${related.length ? `<section class="section" aria-labelledby="rel-title"><h2 id="rel-title" class="h2">Related projects</h2><div class="pgrid pgrid--3">${related.map((q) => projectCard(q)).join('')}</div></section>` : ''}
 </article>`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.title, description: p.summary, creativeWorkStatus: statusLabel[p.status], author: { '@type': 'Person', name: profile.name }, keywords: p.tech.join(', '), url: `${profile.siteUrl}/projects/${p.slug}/` }];
-  page(`/projects/${p.slug}/`, { title: p.title, description: `${concept ? 'Planned project. ' : ''}${p.subtitle}. ${p.summary}`.slice(0, 220).replace(/\s+\S*$/, '') + '…', body, ld, bodyClass: 'is-case' });
-}
-
-// ─────────────────────────── Roadmap ───────────────────────────
-function roadmapPage() {
-  const M = roadmap.months;
-  const range = ([a, b]) => (a === b ? M[a - 1] : `${M[a - 1]} to ${M[b - 1]}`);
-  const row = (i) => `<li class="rm__row rm__row--${i.status}">
-      <div class="rm__name">${i.href ? `<a href="${i.href}">${esc(i.title)}</a>` : `<strong>${esc(i.title)}</strong>`}${badge(i.status)}<span class="rm__when rm__when--m mono">${range(i.window)}</span></div>
-      <div class="rm__track" aria-hidden="true"><span class="rm__bar" style="--a:${i.window[0]};--b:${i.window[1] + 1}"><span class="rm__when mono">${range(i.window)}</span></span></div>
-      <p class="rm__detail"><span class="sr-only">Planned window: ${range(i.window)}. </span>${esc(i.detail)}${i.base ? ` <span class="rm__base">Starting point: ${esc(i.base)}.</span>` : ''}</p>
-    </li>`;
-  const body = `
-${pageHero('Roadmap 2027', 'Engineering roadmap', `What I intend to build and learn from ${esc(roadmap.period)}. This is a plan, not a list of achievements.`)}
-<section class="section section--tight" aria-labelledby="rm-plan">
-  <h2 id="rm-plan" class="sr-only">The plan</h2>
-  <p class="callout rm__note">${esc(roadmap.note)} Last reviewed ${esc(roadmap.updated)}.</p>
-  <div class="rm" data-reveal>
-    <div class="rm__head" aria-hidden="true"><span></span><ol>${M.map((m) => `<li>${m}</li>`).join('')}</ol></div>
-    ${roadmap.tracks.map((t) => `<section class="rm__group" aria-labelledby="rm-${t.id}"><h3 id="rm-${t.id}">${esc(t.title)}</h3><ul>${t.items.map(row).join('')}</ul></section>`).join('')}
-    <ul class="rm__marks">${roadmap.milestones.map((m) => `<li style="--a:${m.month}"><span class="mono">${M[m.month - 1]} 2027</span><strong>${esc(m.label)}</strong><small>${esc(m.note)}</small></li>`).join('')}</ul>
-  </div>
-</section>
-<section class="section" aria-labelledby="rm-done">
-  ${head('Already finished', 'Completed before 2027', 'Kept apart from the plan on purpose. Each item links to its evidence.', 'rm-done')}
-  <ul class="done">${roadmap.done.map((d) => `<li data-reveal><a href="${d.href}">${icon('check')}<span><strong>${esc(d.label)}</strong><small class="mono">${esc(d.date)}</small></span></a></li>`).join('')}</ul>
-</section>`;
-  page('/roadmap/', { title: 'Engineering roadmap 2027', description: 'Youssef Mustafa’s engineering roadmap for January to August 2027: Vaultora, PulseLink, NexaTel, StratoCore, the ATHAR graduation project and the skills behind them.', body });
-}
-
-// ─────────────────────────── InfraMind (shared capability, not a project) ───────────────────────────
-function inframindPage() {
-  const body = `
-${pageHero('Shared capability', inframind.title, esc(inframind.subtitle))}
-<section class="section section--tight" aria-labelledby="im-what">
-  <h2 id="im-what" class="h2">What it is</h2>
-  <p class="lead">${esc(inframind.summary)}</p>
-  <p class="callout">${esc(inframind.status)}</p>
-  ${diagram(inframind.diagram, 'inframind')}
-</section>
-<section class="section section--tight" aria-labelledby="im-caps">
-  <h2 id="im-caps" class="h2">What it covers</h2>
-  <ul class="caps">${inframind.capabilities.map((c) => `<li data-reveal data-spot><strong>${esc(c.t)}</strong><span>${esc(c.d)}</span></li>`).join('')}</ul>
-</section>
-<section class="section section--tight" aria-labelledby="im-map">
-  <h2 id="im-map" class="h2">Project by project</h2>
-  <div class="imap">${[...flagship, bySlug['athar']].map((p) => `<article data-reveal><h3><a href="/projects/${p.slug}/">${esc(p.title)}</a> ${badge(p.status)}</h3><dl><div class="imap__now"><dt>Exists today</dt><dd>${esc(p.inframind.now || 'Nothing yet. The project is planned.')}</dd></div><div><dt>Designed for later</dt><dd>${esc(p.inframind.next)}</dd></div></dl></article>`).join('')}</div>
-</section>`;
-  page('/inframind/', { title: 'InfraMind', description: 'InfraMind is the shared monitoring, observability and automation layer planned across Youssef Mustafa’s infrastructure projects.', body });
+  page(`/projects/${p.slug}/`, { title: p.title, description: `${p.subtitle}. ${p.summary}`.slice(0, 220).replace(/\s+\S*$/, '') + '…', body, ld, bodyClass: 'is-case' });
 }
 
 // ─────────────────────────── About ───────────────────────────
@@ -509,7 +419,7 @@ function about() {
   <h3 class="h3">Also</h3><ul class="bullets">${development.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
 </section>
 <section class="section" aria-labelledby="sk-title">
-  ${head('Skills', 'Skills by evidence', 'Grouped by what I have used, what I am learning and what is only planned.', 'sk-title')}
+  ${head('Skills', 'Skills by evidence', 'Grouped by what I have used and what I am learning.', 'sk-title')}
   ${skillsExplorer()}
 </section>
 <section class="section" aria-labelledby="ai-title">
@@ -651,7 +561,7 @@ function journal() {
 }
 
 // ─────────────────────────── Run ───────────────────────────
-home(); projectsIndex(); pub.forEach(caseStudy); roadmapPage(); inframindPage(); about(); creatorPage(); achievementsPage(); credentialsPage(); contact(); notFound(); journal();
+home(); projectsIndex(); pub.forEach(caseStudy); about(); creatorPage(); achievementsPage(); credentialsPage(); contact(); notFound(); journal();
 
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${profile.siteUrl}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);

@@ -1,5 +1,4 @@
 // Content rules behind `npm run portfolio:validate`. Pure, so tests can feed it deliberately broken content.
-const EVIDENCE_STATUSES = ['prototype', 'tested', 'completed'];
 
 export function validateContent(x) {
   const errors = [], warnings = [];
@@ -21,12 +20,7 @@ export function validateContent(x) {
     for (const k of ['slug', 'title', 'subtitle', 'summary', 'tier']) if (!p[k]) err(`${who}: "${k}" is missing`);
     p.tags.forEach((t) => { if (!x.categories.includes(t)) err(`${who}: unknown category "${t}"`); });
     diagram(p.diagram, who);
-    if (p.status === 'planned') {
-      if (p.evidence !== 'concept') err(`${who}: planned projects need evidence: 'concept'`);
-      for (const k of ['results', 'screens', 'video', 'result', 'cover', 'challenges']) if (p[k]) err(`${who}: a planned project cannot have "${k}"`);
-      if (p.links?.length) err(`${who}: a planned project cannot have repository or demo links`);
-      if (p.diagram && p.diagram.mode !== 'proposed') err(`${who}: a planned project needs a "proposed" diagram`);
-    } else if (p.evidence === 'concept') err(`${who}: evidence 'concept' is only for planned projects`);
+    if (p.evidence === 'concept') err(`${who}: work that does not exist yet cannot be published`);
     if (p.results && !p.resultsNote && !p.links?.length) err(`${who}: results need a source (resultsNote or a link)`);
     (p.links || []).forEach((l) => { if (!/^https:\/\//.test(l.href)) err(`${who}: link "${l.label}" is not https`); });
     (p.screens || []).forEach((s) => { file(`${s.src}-1280.webp`, who); if (!s.alt) err(`${who}: screenshot without alt text`); });
@@ -56,16 +50,6 @@ export function validateContent(x) {
   }
 
   const slugs = new Set(x.projects.filter((p) => p.published !== false).map((p) => `/projects/${p.slug}/`));
-  for (const i of [...x.roadmap.tracks.flatMap((t) => t.items), ...x.roadmap.done]) {
-    const name = i.title || i.label;
-    if (i.status && !x.statuses.includes(i.status)) err(`roadmap ${name}: unknown status "${i.status}"`);
-    if (i.window && !(i.window[0] >= 1 && i.window[1] <= x.roadmap.months.length && i.window[0] <= i.window[1])) err(`roadmap ${name}: window is outside the period`);
-    if (EVIDENCE_STATUSES.includes(i.status) && !i.href) err(`roadmap ${name}: status "${i.status}" needs a link to evidence`);
-    const p = i.href && x.projects.find((q) => `/projects/${q.slug}/` === i.href);
-    if (i.href?.startsWith('/projects/') && !slugs.has(i.href)) err(`roadmap ${name}: ${i.href} does not exist`);
-    if (p && i.status && p.status !== i.status) err(`roadmap ${name}: status "${i.status}" but the project says "${p.status}"`);
-  }
-
   for (const g of x.skillGroups) for (const s of g.skills) {
     const l = x.levels[s.level];
     if (!l) { err(`skill ${s.name}: unknown level "${s.level}"`); continue; }
@@ -78,7 +62,6 @@ export function validateContent(x) {
     if (!x.repos[g.repo]) warn(`github ${g.repo}: no saved data, so it is not shown`);
     if (g.project && !slugs.has(`/projects/${g.project}/`)) err(`github ${g.repo}: unknown project "${g.project}"`);
   });
-  diagram(x.inframind.diagram, 'InfraMind');
   x.architectures.forEach((a) => { if (a.diagram) diagram(a.diagram, `architecture ${a.id}`); if (a.project && !x.projects.some((p) => p.id === a.project)) err(`architecture ${a.id}: unknown project "${a.project}"`); });
   return { errors, warnings };
 }

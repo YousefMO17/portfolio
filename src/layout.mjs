@@ -4,7 +4,6 @@ import { lightboxShell } from './components.mjs';
 
 export const nav = [
   { href: '/projects/', label: 'Projects' },
-  { href: '/roadmap/', label: 'Roadmap' },
   { href: '/creator/', label: '3AL SERVER' },
   { href: '/about/', label: 'About' },
   { href: '/achievements/', label: 'Achievements' },
