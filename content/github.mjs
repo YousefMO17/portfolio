@@ -4,7 +4,6 @@
 export const github = {
   user: 'YousefMO17',
   selected: [
-    { repo: 'vaultora-cloud-storage', note: 'Resumable, verified file storage', project: 'vaultora' },
     { repo: 'ATHAR', note: 'Two cooperating rescue robots, in simulation', project: 'athar' },
     { repo: 'menawar-scada', note: 'SCADA dashboard, network monitor and packet evidence', project: 'menawar' },
     { repo: 'Security-News-LinkedIn', note: 'Security news explained in Egyptian Arabic', project: '' },

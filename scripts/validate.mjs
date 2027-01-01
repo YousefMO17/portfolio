@@ -9,13 +9,13 @@ import { validateContent } from './lib/validate-core.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const c = async (f) => import(`../content/${f}.mjs`);
-const [{ projects, categories }, { videos, videoTopics }, { series }, { roadmap }, { skillGroups, levels, stages }, { github }, { inframind }, { architectures }, { statusLabel }] =
-  await Promise.all([c('projects'), c('videos'), c('series'), c('roadmap'), c('skills'), c('github'), c('inframind'), c('architectures'), import('../src/lib.mjs')]);
+const [{ projects, categories }, { videos, videoTopics }, { series }, { skillGroups, levels, stages }, { github }, { architectures }, { statusLabel }] =
+  await Promise.all([c('projects'), c('videos'), c('series'), c('skills'), c('github'), c('architectures'), import('../src/lib.mjs')]);
 const { diagramModes } = await import('../src/components.mjs');
 const synced = (f) => JSON.parse(readFileSync(join(ROOT, 'content/synced', f), 'utf8'));
 
 const { errors, warnings } = validateContent({
-  projects, categories, videos, videoTopics, series, roadmap, skillGroups, levels, stages, github, inframind, architectures, diagramModes,
+  projects, categories, videos, videoTopics, series, skillGroups, levels, stages, github, architectures, diagramModes,
   statuses: Object.keys(statusLabel), feed: synced('youtube.json').videos, repos: synced('github.json').repos,
   exists: (p) => existsSync(join(ROOT, 'public', p)),
 });

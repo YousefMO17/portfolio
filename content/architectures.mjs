@@ -1,12 +1,10 @@
 // Engineering visualizations shown in the "Systems" explorer. Every diagram carries a `mode`:
 //   implemented — built in a completed project (links to the evidence)
 //   simulated   — working software, simulated devices
-//   proposed    — designed, not yet built
 //   conceptual  — a reference architecture I am studying; NOT a system I have built
 // Project diagrams (MENAWAR, DevSecOps, ATHAR) are pulled from content/projects.mjs by id.
 
 export const architectures = [
-  { id: 'vaultora', tab: 'Vaultora', project: 'VAULTORA' },
   { id: 'athar', tab: 'ATHAR', project: 'ATHAR' },
   { id: 'cicd', tab: 'Secure CI/CD', project: 'DEVSECOPS' },
   {

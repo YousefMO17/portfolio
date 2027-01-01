@@ -55,5 +55,5 @@ this public repository.
 
 ## Content rule
 
-The current CV (`public/documents/Youssef_Mustafa_CV.pdf`) is the source of truth. Planned work is
-always labelled planned. Nothing is marked complete until it is.
+The current CV (`public/documents/Youssef_Mustafa_CV.pdf`) is the source of truth. Plans stay out
+of this repository. Nothing is marked complete until it is.

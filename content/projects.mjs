@@ -1,20 +1,16 @@
-// Project registry. The four flagship projects and ATHAR have their own file in content/projects/;
+// Project registry. ATHAR has its own file in content/projects/;
 // everything else is listed below. The field reference is in docs/PORTFOLIO_CONTENT_GUIDE.md.
 //
-// tier:     'flagship' | 'graduation' | 'team' | 'small'  — decides where a project appears
-// status:   'planned' | 'learning' | 'in-development' | 'prototype' | 'tested' | 'completed' | 'archived'
+// tier:     'graduation' | 'team' | 'small'  — decides where a project appears
+// status:   'learning' | 'in-development' | 'prototype' | 'tested' | 'completed' | 'archived'
 //           Changed by hand, from evidence. Nothing advances because a date passed.
 // evidence: 'verified' (public repo, certificate or photos back it) | 'cv' (stated on the current CV)
-//           | 'concept' (planned; must have no results, screenshots or repository link) | 'requires-verification'
+//           | 'requires-verification'. Only work that exists belongs here: no planned projects.
 // published: false keeps an entry out of the public site.
-// diagram.mode: 'implemented' | 'simulated' | 'proposed' | 'conceptual' — always printed on the diagram.
+// diagram.mode: 'implemented' | 'simulated' | 'conceptual' — always printed on the diagram.
 //
 // Coordinates in diagrams use a 1000 x 460 canvas. `npm run portfolio:validate` enforces these rules.
 
-import vaultora from './projects/vaultora.mjs';
-import pulselink from './projects/pulselink.mjs';
-import nexatel from './projects/nexatel.mjs';
-import stratocore from './projects/stratocore.mjs';
 import athar from './projects/athar.mjs';
 
 export const categories = [
@@ -23,7 +19,7 @@ export const categories = [
 ];
 
 export const projects = [
-  vaultora, pulselink, nexatel, stratocore, athar,
+  athar,
   // ───────────────────────── Completed, verified work ─────────────────────────
   {
     id: 'MENAWAR', tier: 'team', slug: 'menawar', featured: true, published: true,
